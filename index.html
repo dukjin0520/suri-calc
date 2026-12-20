@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>생활수리·시설관리 실무 계산기 모음</title>
+    <meta
+      name="description"
+      content="전기 사용량·요금, 전선 굵기 참고, 조명 개수, 실리콘 소요량, 페인트 소요량, 타일 개수까지 현장에서 바로 쓰는 생활수리·시설관리 실무 계산기 6종. 설치·가입 없이 무료로 이용하세요."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="생활수리·시설관리 실무 계산기 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="3" width="16" height="18" rx="2.5" />
+              <line x1="8" y1="7.5" x2="16" y2="7.5" />
+              <circle cx="8.5" cy="12" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="15.5" cy="12" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="8.5" cy="15.5" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="15.5" r="0.9" fill="currentColor" stroke="none" />
+              <line x1="15.5" y1="14.5" x2="15.5" y2="17" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>생활수리·시설관리</strong>
+            <span>실무 계산기 모음</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="메뉴 열기"
+        >
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="주요 메뉴">
+          <ul class="nav-list">
+            <li><a href="#calculators">계산기</a></li>
+            <li><a href="#calc-electric">전기요금</a></li>
+            <li><a href="#calc-wire">전선굵기</a></li>
+            <li><a href="#calc-lighting">조명</a></li>
+            <li><a href="#calc-silicone">실리콘</a></li>
+            <li><a href="#calc-paint">페인트</a></li>
+            <li><a href="#calc-tile">타일</a></li>
+            <li><a href="#about">소개</a></li>
+            <li><a href="#privacy">개인정보</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 히어로 및 빠른 이동 -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero-copy">
+            <p class="eyebrow">현장·일상 실무 도구 · 회원가입 없음 · 서버 전송 없음</p>
+            <h1 id="hero-title">생활수리·시설관리<br class="mobile-br" /> 실무 계산기 모음</h1>
+            <p class="hero-desc">
+              전기 사용량·요금 추정부터 전선 굵기 참고, 조명 개수, 실리콘·페인트·타일 물량 산출까지.
+              시설관리 담당자와 셀프 수리 작업자가 현장에서 바로 확인하고 자재를 발주할 수 있도록
+              계산 근거와 안전 주의사항까지 함께 담았습니다.
+            </p>
+          </div>
+
+          <div class="quick-grid" id="calculators" aria-label="계산기 바로가기">
+            <a class="quick-card" href="#calc-electric">
+              <span class="quick-num">01</span>
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </span>
+              <strong>전기 사용량·요금</strong>
+              <span>W·시간·일수·단가 → kWh·원</span>
+            </a>
+
+            <a class="quick-card" href="#calc-wire">
+              <span class="quick-num">02</span>
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12h4l2-5 4 10 2-5h6" />
+                  <circle cx="3" cy="12" r="1.3" fill="currentColor" stroke="none" />
+                  <circle cx="21" cy="12" r="1.3" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <strong>전선 굵기 참고</strong>
+              <span>전류(A) → 권장 굵기(mm²)</span>
+            </a>
+
+            <a class="quick-card" href="#calc-lighting">
+              <span class="quick-num">03</span>
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6" />
+                  <path d="M10 22h4" />
+                  <path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.1V17h6v-.2c0-.8.3-1.6 1-2.1A7 7 0 0 0 12 2z" />
+                </svg>
+              </span>
+              <strong>조명 개수</strong>
+              <span>면적·목표 조도 → 필요 등수</span>
+            </a>
+
+            <a class="quick-card" href="#calc-silicone">
+              <span class="quick-num">04</span>
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20l4-4" />
+                  <path d="M7.5 16.5l8-8a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8l-8 8z" />
+                  <path d="M14 6l4 4" />
+                  <path d="M19 3l2 2" />
+                </svg>
+              </span>
+              <strong>실리콘 소요량</strong>
+              <span>줄눈 길이(m) → 카트리지 수</span>
+            </a>
+
+            <a class="quick-card" href="#calc-paint">
+              <span class="quick-num">05</span>
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="15" height="6" rx="1.5" />
+                  <path d="M18 7h2a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7a1 1 0 0 0-1 1v2" />
+                  <rect x="10.5" y="16" width="3" height="5" rx="1" />
+                </svg>
+              </span>
+              <strong>페인트 소요량</strong>
+              <span>면적·칠 횟수 → 리터(L)</span>
+            </a>
+
+            <a class="quick-card" href="#calc-tile">
+              <span class="quick-num">06</span>
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="1.5" />
+                  <line x1="12" y1="3" x2="12" y2="21" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                </svg>
+              </span>
+              <strong>타일 개수</strong>
+              <span>면적·규격·여유율 → 장수</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 광고 자리: 상단 히어로 하단 반응형 가로 배너 영역 (추후 광고 코드 삽입 위치) -->
+
+      <div class="container calculators-wrap">
+        <!-- 1. 전기 사용량·요금 추정 -->
+        <article class="calc-section" id="calc-electric" aria-labelledby="title-electric">
+          <div class="calc-head">
+            <span class="calc-badge">01</span>
+            <div>
+              <h2 id="title-electric">전기 사용량·요금 추정 계산기</h2>
+              <p class="calc-subtitle">가전·설비 소비전력(W)과 사용 패턴으로 기간별 전력량(kWh)과 예상 전력량요금을 계산합니다.</p>
+            </div>
+          </div>
+
+          <div class="calc-body">
+            <form class="calc-form" id="form-electric" novalidate>
+              <div class="preset-row" aria-label="대표 기기 소비전력 빠른 선택">
+                <span class="preset-label">빠른 예시</span>
+                <button type="button" class="chip" data-target="electric" data-power="15" data-hours="8">LED등 15W</button>
+                <button type="button" class="chip" data-target="electric" data-power="60" data-hours="24">냉장고 평균 60W</button>
+                <button type="button" class="chip" data-target="electric" data-power="1200" data-hours="4">온풍기 1,200W</button>
+                <button type="button" class="chip" data-target="electric" data-power="1800" data-hours="6">벽걸이 에어컨 1,800W</button>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="elec-power">소비전력</label>
+                  <div class="input-unit">
+                    <input id="elec-power" type="number" inputmode="decimal" min="0" step="1" value="1200" required />
+                    <span class="unit">W</span>
+                  </div>
+                  <p class="field-hint">제품 라벨의 정격 소비전력(1kW = 1,000W)</p>
+                </div>
+
+                <div class="field">
+                  <label for="elec-hours">하루 사용시간</label>
+                  <div class="input-unit">
+                    <input id="elec-hours" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="4" required />
+                    <span class="unit">시간</span>
+                  </div>
+                  <p class="field-hint">0 ~ 24시간 사이 입력</p>
+                </div>
+
+                <div class="field">
+                  <label for="elec-days">사용일수</label>
+                  <div class="input-unit">
+                    <input id="elec-days" type="number" inputmode="numeric" min="1" max="366" step="1" value="30" required />
+                    <span class="unit">일</span>
+                  </div>
+                  <p class="field-hint">월 기준은 보통 30일 입력</p>
+                </div>
+
+                <div class="field">
+                  <label for="elec-rate">적용 단가</label>
+                  <div class="input-unit">
+                    <input id="elec-rate" type="number" inputmode="decimal" min="0" step="1" value="120" required />
+                    <span class="unit">원/kWh</span>
+                  </div>
+                  <p class="field-hint">주택용 1구간 약 120원, 일반용 계절·시간대별 상이</p>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">계산하기</button>
+                <button type="reset" class="btn btn-ghost">초기화</button>
+              </div>
+              <p class="form-error" id="error-electric" role="alert" hidden></p>
+            </form>
+
+            <div class="result-panel" id="result-electric" aria-live="polite">
+              <div class="result-head">
+                <span>계산 결과</span>
+                <button type="button" class="btn-copy" data-copy-target="electric">결과 복사</button>
+              </div>
+              <div class="result-main-grid">
+                <div class="result-metric primary">
+                  <span class="metric-label">예상 전력 사용량</span>
+                  <strong class="metric-value" id="elec-out-kwh">144.00 kWh</strong>
+                </div>
+                <div class="result-metric accent">
+                  <span class="metric-label">예상 전력량요금</span>
+                  <strong class="metric-value" id="elec-out-cost">17,280 원</strong>
+                </div>
+              </div>
+              <dl class="result-breakdown">
+                <div><dt>하루 사용량</dt><dd id="elec-out-daily-kwh">4.80 kWh/일</dd></div>
+                <div><dt>하루 예상 요금</dt><dd id="elec-out-daily-cost">576 원/일</dd></div>
+                <div><dt>연간 환산 (365일 기준)</dt><dd id="elec-out-yearly">1,752.00 kWh · 210,240 원</dd></div>
+              </dl>
+              <p class="result-note">
+                기본요금, 기후환경요금, 연료비조정요금, 부가가치세(10%), 전력산업기반기금 및 주택용 누진제는
+                포함되지 않은 순수 전력량요금 추정치입니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <h3>사용법</h3>
+              <ol>
+                <li>제품 명판(스티커) 또는 설명서에서 소비전력(W)을 확인해 입력합니다.</li>
+                <li>실제 가동 시간을 기준으로 하루 사용시간(0~24시간)과 계산 기간(예: 30일)을 입력합니다.</li>
+                <li>고지서 단가 또는 예상 kWh당 단가를 입력하면 기간 사용량과 예상 요금이 즉시 계산됩니다.</li>
+                <li>대표 기기 빠른 예시 버튼을 눌러 전열기·조명·냉장고 등의 비용을 손쉽게 비교해 볼 수 있습니다.</li>
+              </ol>
+            </div>
+
+            <div class="info-box">
+              <h3>계산 근거</h3>
+              <div class="formula-box">
+                <code>일 사용량(kWh) = 소비전력(W) × 하루 사용시간(h) ÷ 1,000</code>
+                <code>기간 사용량(kWh) = 일 사용량 × 사용일수(일)</code>
+                <code>예상 요금(원) = 기간 사용량 × 단가(원/kWh)</code>
+              </div>
+              <p>
+                전력량 단위 1kWh는 1,000W의 기기를 1시간 동안 사용했을 때 소비되는 에너지입니다.
+                예를 들어 1,200W 온풍기를 하루 4시간씩 30일 사용하면 <code>1,200 × 4 ÷ 1,000 × 30 = 144kWh</code>가 됩니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="caution-box">
+            <h3>주의사항</h3>
+            <ul>
+              <li>에어컨·냉장고·보일러 순환펌프 등 인버터 및 자동 온도조절 기기는 항상 최대 정격(W)으로 동작하지 않으므로 실제 사용량은 계산치보다 적을 수 있습니다.</li>
+              <li>주택용 전력은 월 사용량 구간에 따라 단가가 크게 올라가는 누진제가 적용됩니다. 전체 가구 사용량이 이미 높은 구간이라면 추가 기기의 체감 요금은 훨씬 커집니다.</li>
+              <li>정확한 청구요금 및 요금제별 단가(일반용·산업용·계절별/시간대별)는 한국전력공사 사이버지점 및 실제 전기요금 고지서를 기준으로 확인하세요.</li>
+            </ul>
+          </div>
+
+          <div class="faq-block">
+            <h3>자주 묻는 질문 (FAQ)</h3>
+            <details>
+              <summary>정격 소비전력 대신 '전류(A)'만 적혀 있으면 어떻게 입력하나요?</summary>
+              <p>국내 일반 단상 220V 기기라면 대략 <code>소비전력(W) ≈ 220 × 전류(A) × 역률(약 0.9~1.0)</code>로 어림 계산해 입력할 수 있습니다. 전열기처럼 저항성 부하는 역률이 1에 가깝고, 모터가 달린 제품은 0.8~0.9 정도로 가정합니다.</p>
+            </details>
+            <details>
+              <summary>대기전력도 계산해 볼 수 있나요?</summary>
+              <p>네. 소비전력에 대기전력(보통 1~5W)을 넣고 하루 사용시간을 <code>24</code>, 사용일수를 <code>30</code>으로 입력하면 대기전력만으로 나가는 월간 비용을 확인할 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>고지서 금액과 계산 결과가 차이 나는 이유는 무엇인가요?</summary>
+              <p>실제 고지서에는 기본요금, 기후환경요금, 연료비조정단가, 누진 구간 단가, 부가가치세(10%), 전력산업기반기금 등이 합산됩니다. 본 계산기는 개별 기기의 순수 전력량 비용 비교에 적합합니다.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- 2. 전선 굵기 참고 -->
+        <article class="calc-section" id="calc-wire" aria-labelledby="title-wire">
+          <div class="calc-head">
+            <span class="calc-badge">02</span>
+            <div>
+              <h2 id="title-wire">전선 굵기 참고 계산기</h2>
+              <p class="calc-subtitle">부하 전류(A)를 기준으로 구리(Cu) PVC 절연전선 계열의 보수적 권장 굵기(mm²)를 참고합니다.</p>
+            </div>
+          </div>
+
+          <div class="calc-body">
+            <form class="calc-form" id="form-wire" novalidate>
+              <div class="preset-row" aria-label="대표 전류 빠른 선택">
+                <span class="preset-label">빠른 예시</span>
+                <button type="button" class="chip" data-target="wire" data-current="6">전등 6A</button>
+                <button type="button" class="chip" data-target="wire" data-current="15">일반 콘센트 15A</button>
+                <button type="button" class="chip" data-target="wire" data-current="20">전열기·에어컨 20A</button>
+                <button type="button" class="chip" data-target="wire" data-current="32">인덕션·소형분전 32A</button>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="wire-current">부하 전류</label>
+                  <div class="input-unit">
+                    <input id="wire-current" type="number" inputmode="decimal" min="0.1" step="0.5" value="15" required />
+                    <span class="unit">A</span>
+                  </div>
+                  <p class="field-hint">단상 220V 기준 약 <code>소비전력(W) ÷ 220</code></p>
+                </div>
+
+                <div class="field">
+                  <label for="wire-method">배선 조건 (참고)</label>
+                  <select id="wire-method">
+                    <option value="conduit" selected>전선관·벽체 매립 (보수 기준)</option>
+                    <option value="exposed">노출 배선·통풍 양호 (참고)</option>
+                  </select>
+                  <p class="field-hint">매립·전선관 배선은 방열이 불리하므로 보수적으로 산정합니다.</p>
+                </div>
+
+                <div class="field field-full">
+                  <label for="wire-factor">부하 특성 (여유계수)</label>
+                  <select id="wire-factor">
+                    <option value="1.0" selected>일반 간헐 부하 (×1.00)</option>
+                    <option value="1.25">연속 부하·전열기·모터류 (×1.25 권장)</option>
+                  </select>
+                  <p class="field-hint">3시간 이상 연속 가동되는 부하는 설계 전류에 1.25배 여유를 두는 것이 안전합니다.</p>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">계산하기</button>
+                <button type="reset" class="btn btn-ghost">초기화</button>
+              </div>
+              <p class="form-error" id="error-wire" role="alert" hidden></p>
+            </form>
+
+            <div class="result-panel" id="result-wire" aria-live="polite">
+              <div class="result-head">
+                <span>참고 결과</span>
+                <button type="button" class="btn-copy" data-copy-target="wire">결과 복사</button>
+              </div>
+              <div class="result-main-grid">
+                <div class="result-metric primary">
+                  <span class="metric-label">권장 전선 굵기 (참고)</span>
+                  <strong class="metric-value" id="wire-out-size">2.5 mm²</strong>
+                </div>
+                <div class="result-metric accent">
+                  <span class="metric-label">설계 적용 전류</span>
+                  <strong class="metric-value" id="wire-out-design">15.0 A</strong>
+                </div>
+              </div>
+              <dl class="result-breakdown">
+                <div><dt>해당 규격 보수 허용전류</dt><dd id="wire-out-ampacity">최대 16 A 참고</dd></div>
+                <div><dt>차단기 선정 원칙</dt><dd id="wire-out-breaker">전선 허용전류 이하 (예: 15~16 A 이하 검토)</dd></div>
+                <div><dt>단상 220V 환산 참고 전력</dt><dd id="wire-out-watts">약 3,300 W (역률 1.0 가정)</dd></div>
+              </dl>
+              <div class="safety-banner" id="wire-out-warning">
+                이 결과는 단순 참고용이며 배선 길이(전압강하), 주위온도, 다심/다회로 집합 보정계수, 차단기 정격에 따라 달라질 수 있습니다. 실제 시공·변경은 반드시 유자격 전기기술자에게 의뢰하세요.
+              </div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <h3>사용법</h3>
+              <ol>
+                <li>부하 기기의 정격 전류(A)를 입력합니다. W만 아는 경우 단상 220V 기준 <code>W ÷ 220</code>으로 환산합니다.</li>
+                <li>전선관·벽체 매립 여부 등 실제 시공 환경과 가장 가까운 배선 조건을 선택합니다.</li>
+                <li>전기히터·충전기·모터 등 장시간 연속 동작하는 부하라면 여유계수 1.25배를 선택해 확인합니다.</li>
+              </ol>
+            </div>
+
+            <div class="info-box">
+              <h3>계산 근거 및 참고표</h3>
+              <p>
+                한국전기설비규정(KEC) 및 KS C IEC 60364-5-52 계열의 구리(Cu) PVC 70℃ 절연전선(단상 2선 기준)
+                허용전류를 바탕으로, 현장 다회로 묶음·온도 상승을 감안해 보수적인 상한 기준을 적용했습니다.
+              </p>
+              <div class="table-wrap">
+                <table class="ref-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">단면적(mm²)</th>
+                      <th scope="col">매립 참고(A)</th>
+                      <th scope="col">노출 참고(A)</th>
+                      <th scope="col">대표 용도</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1.5</td><td>10 이하</td><td>14 이하</td><td>전등·소형 부하</td></tr>
+                    <tr><td>2.5</td><td>16 이하</td><td>20 이하</td><td>일반 콘센트·전열</td></tr>
+                    <tr><td>4.0</td><td>22 이하</td><td>26 이하</td><td>고용량 가전·인덕션</td></tr>
+                    <tr><td>6.0</td><td>30 이하</td><td>34 이하</td><td>대형 냉난방기·분전</td></tr>
+                    <tr><td>10.0</td><td>40 이하</td><td>46 이하</td><td>소형 주간선</td></tr>
+                    <tr><td>16.0</td><td>55 이하</td><td>62 이하</td><td>상업 간선</td></tr>
+                    <tr><td>25.0 ~ 95.0</td><td>75 ~ 175</td><td>82 ~ 192</td><td>설비 간선(전문 설계)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="caution-box">
+            <h3>주의사항 (안전 필수)</h3>
+            <ul>
+              <li><strong>법적 자격 및 안전:</strong> 분전반·누전차단기 교체 및 고정 배선 신설·증설 작업은 전기공사업법상 자격을 갖춘 전기공사업체 및 전문가가 수행해야 합니다.</li>
+              <li><strong>전압강하 미반영:</strong> 배선 거리가 긴 경우(보통 20~30m 이상) 허용전류를 만족해도 전압강하 때문에 한두 단계 더 굵은 전선이 필요할 수 있습니다.</li>
+              <li><strong>차단기 협조:</strong> 전선이 감당할 수 있는 전류보다 큰 용량의 차단기를 설치하면 과부하 시 차단기가 동작하기 전에 전선 피복이 과열·손상되어 화재 위험이 커집니다.</li>
+            </ul>
+          </div>
+
+          <div class="faq-block">
+            <h3>자주 묻는 질문 (FAQ)</h3>
+            <details>
+              <summary>기존 1.5mm² 전선을 일반 콘센트용으로 써도 되나요?</summary>
+              <p>현대 주택·상가 기준으로는 일반 전열·콘센트 회로에 최소 2.5mm² 이상을 사용하는 것이 표준적인 실무 관행입니다. 전열기·드라이어 등을 연결할 가능성이 있다면 1.5mm²는 과열 위험이 있어 권장하지 않습니다.</p>
+            </details>
+            <details>
+              <summary>CV(가교폴리에틸렌) 케이블은 더 많은 전류를 흘릴 수 있나요?</summary>
+              <p>일반적으로 CV 케이블은 절연 허용온도가 PVC(70℃)보다 높아(90℃) 동일 굵기에서도 허용전류가 더 큽니다. 다만 접속부 단자 허용온도와 차단기 정격이 낮은 쪽에 제한되므로 본 계산기에서는 안전하게 보수적 PVC 기준으로 안내합니다.</p>
+            </details>
+            <details>
+              <summary>멀티탭 전선 굵기도 이 표로 보면 되나요?</summary>
+              <p>참고는 가능하지만 멀티탭은 플러그·접점·스위치의 정격(보통 10A 또는 16A)이 병목이 됩니다. 고용량 전열기나 에어컨은 멀티탭 대신 벽면 단독 콘센트에 연결하는 것이 안전합니다.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- 3. 조명 개수 -->
+        <article class="calc-section" id="calc-lighting" aria-labelledby="title-lighting">
+          <div class="calc-head">
+            <span class="calc-badge">03</span>
+            <div>
+              <h2 id="title-lighting">조명 개수 계산기 (광속법)</h2>
+              <p class="calc-subtitle">공간 면적(m²)과 목표 조도(lux)를 바탕으로 필요한 LED 등기구 개수를 계산합니다.</p>
+            </div>
+          </div>
+
+          <div class="calc-body">
+            <form class="calc-form" id="form-lighting" novalidate>
+              <div class="preset-row" aria-label="공간별 목표 조도 빠른 선택">
+                <span class="preset-label">목표 조도</span>
+                <button type="button" class="chip" data-target="lighting" data-lux="100">복도·계단 100lx</button>
+                <button type="button" class="chip" data-target="lighting" data-lux="200">거실·침실 200lx</button>
+                <button type="button" class="chip" data-target="lighting" data-lux="300">주방·매장 300lx</button>
+                <button type="button" class="chip" data-target="lighting" data-lux="400">사무실·공부방 400lx</button>
+                <button type="button" class="chip" data-target="lighting" data-lux="600">정밀작업실 600lx</button>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="light-area">방 면적</label>
+                  <div class="input-unit">
+                    <input id="light-area" type="number" inputmode="decimal" min="0.5" step="0.5" value="20" required />
+                    <span class="unit">m²</span>
+                  </div>
+                  <p class="field-hint">가로 × 세로 (참고: 1평 ≈ 3.31m²)</p>
+                </div>
+
+                <div class="field">
+                  <label for="light-lux">목표 조도</label>
+                  <div class="input-unit">
+                    <input id="light-lux" type="number" inputmode="numeric" min="10" step="10" value="300" required />
+                    <span class="unit">lux</span>
+                  </div>
+                  <p class="field-hint">1 lux = 1 lm/m² (KS A 3011 참고)</p>
+                </div>
+
+                <div class="field">
+                  <label for="light-lumen">등기구 1개당 광속</label>
+                  <div class="input-unit">
+                    <input id="light-lumen" type="number" inputmode="numeric" min="50" step="50" value="1200" required />
+                    <span class="unit">lm</span>
+                  </div>
+                  <p class="field-hint">LED 12~15W 다운라이트 약 1,000~1,500lm</p>
+                </div>
+
+                <div class="field">
+                  <label for="light-uf">조명률 (이용률)</label>
+                  <select id="light-uf">
+                    <option value="0.70">밝은 벽·낮은 천장 (0.70)</option>
+                    <option value="0.60" selected>일반 실내 (0.60)</option>
+                    <option value="0.45">어두운 벽·높은 천장 (0.45)</option>
+                  </select>
+                  <p class="field-hint">빛이 실제 작업면에 도달하는 비율</p>
+                </div>
+
+                <div class="field field-full">
+                  <label for="light-mf">유지율 (보수율)</label>
+                  <select id="light-mf">
+                    <option value="0.85">청결 공간·정기 청소 (0.85)</option>
+                    <option value="0.80" selected>일반 사무·주거 (0.80)</option>
+                    <option value="0.65">창고·주차장·먼지 많음 (0.65)</option>
+                  </select>
+                  <p class="field-hint">램프 노화와 먼지로 인한 밝기 저하 보정</p>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">계산하기</button>
+                <button type="reset" class="btn btn-ghost">초기화</button>
+              </div>
+              <p class="form-error" id="error-lighting" role="alert" hidden></p>
+            </form>
+
+            <div class="result-panel" id="result-lighting" aria-live="polite">
+              <div class="result-head">
+                <span>계산 결과</span>
+                <button type="button" class="btn-copy" data-copy-target="lighting">결과 복사</button>
+              </div>
+              <div class="result-main-grid">
+                <div class="result-metric primary">
+                  <span class="metric-label">필요 조명 개수</span>
+                  <strong class="metric-value" id="light-out-count">11 개</strong>
+                </div>
+                <div class="result-metric accent">
+                  <span class="metric-label">예상 평균 조도</span>
+                  <strong class="metric-value" id="light-out-actual-lux">317 lux</strong>
+                </div>
+              </div>
+              <dl class="result-breakdown">
+                <div><dt>필요 총 광속 (보정 포함)</dt><dd id="light-out-total-lm">12,500 lm</dd></div>
+                <div><dt>순수 이론 광속 (면적×조도)</dt><dd id="light-out-raw-lm">6,000 lm</dd></div>
+                <div><dt>이론상 계산값 (올림 전)</dt><dd id="light-out-exact">10.42 개</dd></div>
+              </dl>
+              <p class="result-note">
+                균일한 배치를 위해 천장 구조에 맞춰 짝수/격자 배열(예: 3×4 = 12개)로 조정하면 눈부심과 음영을 줄일 수 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <h3>사용법</h3>
+              <ol>
+                <li>조명을 설치할 공간의 바닥 면적(m²)을 입력합니다.</li>
+                <li>빠른 예시 버튼을 누르거나 용도에 맞는 목표 조도(lux)를 입력합니다.</li>
+                <li>설치하려는 LED 등기구 사양서에서 광속(lm)을 확인해 입력하고, 실내 밝기·청결도에 맞는 조명률·유지율을 선택합니다.</li>
+              </ol>
+            </div>
+
+            <div class="info-box">
+              <h3>계산 근거</h3>
+              <div class="formula-box">
+                <code>필요 총 광속(lm) = (면적 × 목표 조도) ÷ (조명률 × 유지율)</code>
+                <code>필요 개수(개) = 올림(필요 총 광속 ÷ 등기구 1개당 광속)</code>
+              </div>
+              <p>
+                조명 설계의 기본인 <strong>광속법(Lumen Method)</strong> 공식입니다. 이론값(면적 × 조도)만 적용하면
+                벽체 흡수·천장 높이·먼지로 인해 실제보다 어두워지므로 조명률과 유지율로 보정합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="caution-box">
+            <h3>주의사항</h3>
+            <ul>
+              <li>소비전력(W)이 같아도 LED 제품에 따라 광효율(lm/W)이 크게 다르므로 반드시 <strong>lm(루멘)</strong> 수치로 계산하세요.</li>
+              <li>천장이 3.5m 이상으로 높거나 기둥·선반이 많은 창고는 빛이 가려 음영이 생기므로 배광각이 좁은 투광등 검토 및 전문 조도 시뮬레이션이 유리합니다.</li>
+              <li>주광색(6500K)·주백색(4000K)·전구색(3000K) 등 색온도에 따라 체감 밝기와 공간 분위기가 달라집니다.</li>
+            </ul>
+          </div>
+
+          <div class="faq-block">
+            <h3>자주 묻는 질문 (FAQ)</h3>
+            <details>
+              <summary>제품에 루멘(lm)이 없고 와트(W)만 적혀 있어요.</summary>
+              <p>최근 일반 LED 등기구는 보통 1W당 약 80~110 lm 수준입니다. 예를 들어 20W LED라면 약 1,600~2,200 lm 정도로 보수적 어림 계산 후 확인하시면 됩니다.</p>
+            </details>
+            <details>
+              <summary>계산된 개수가 홀수일 때는 어떻게 배치하는 게 좋나요?</summary>
+              <p>실내 균일한 조도와 미관을 위해 1개를 더하거나(예: 11개 → 12개, 3×4 배열) 1등당 광속을 조금 높은 모델로 바꿔 대칭 배열로 맞추는 것이 실무에서 일반적입니다.</p>
+            </details>
+            <details>
+              <summary>사무실과 휴식 공간의 목표 조도는 왜 다른가요?</summary>
+              <p>문서 작업이나 정밀 수리처럼 시선을 집중하는 공간은 피로도를 낮추기 위해 400~600 lux 이상이 필요하지만, 거실·복도·휴게실은 100~200 lux 수준으로도 충분하고 오히려 눈부심을 줄일 수 있습니다.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- 광고 자리: 계산기 중간 반응형 배너 영역 (추후 광고 코드 삽입 위치) -->
+
+        <!-- 4. 실리콘 소요량 -->
+        <article class="calc-section" id="calc-silicone" aria-labelledby="title-silicone">
+          <div class="calc-head">
+            <span class="calc-badge">04</span>
+            <div>
+              <h2 id="title-silicone">실리콘 소요량 계산기</h2>
+              <p class="calc-subtitle">줄눈 길이(m)와 폭·깊이(mm)로 필요한 실리콘 카트리지 개수를 산출합니다.</p>
+            </div>
+          </div>
+
+          <div class="calc-body">
+            <form class="calc-form" id="form-silicone" novalidate>
+              <div class="preset-row" aria-label="대표 줄눈 규격 빠른 선택">
+                <span class="preset-label">줄눈 규격</span>
+                <button type="button" class="chip" data-target="silicone" data-w="5" data-d="5">세면대·싱크대 5×5</button>
+                <button type="button" class="chip" data-target="silicone" data-w="6" data-d="6">욕실·변기 6×6</button>
+                <button type="button" class="chip" data-target="silicone" data-w="10" data-d="8">창호·샤시 10×8</button>
+                <button type="button" class="chip" data-target="silicone" data-w="12" data-d="10">외벽 신축줄눈 12×10</button>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="sil-length">총 줄눈 길이</label>
+                  <div class="input-unit">
+                    <input id="sil-length" type="number" inputmode="decimal" min="0.1" step="0.5" value="15" required />
+                    <span class="unit">m</span>
+                  </div>
+                  <p class="field-hint">시공할 모든 구간 길이를 합산</p>
+                </div>
+
+                <div class="field">
+                  <label for="sil-capacity">카트리지 용량</label>
+                  <select id="sil-capacity">
+                    <option value="280">280 ml (소형 카트리지)</option>
+                    <option value="300" selected>300 ml (국내 표준 카트리지)</option>
+                    <option value="310">310 ml (수입 표준 카트리지)</option>
+                    <option value="600">600 ml (소시지형 팩)</option>
+                  </select>
+                  <p class="field-hint">제품 라벨 표기 용량 기준</p>
+                </div>
+
+                <div class="field">
+                  <label for="sil-width">줄눈 폭</label>
+                  <div class="input-unit">
+                    <input id="sil-width" type="number" inputmode="decimal" min="1" step="0.5" value="6" required />
+                    <span class="unit">mm</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="sil-depth">줄눈 깊이</label>
+                  <div class="input-unit">
+                    <input id="sil-depth" type="number" inputmode="decimal" min="1" step="0.5" value="6" required />
+                    <span class="unit">mm</span>
+                  </div>
+                </div>
+
+                <div class="field field-full">
+                  <label for="sil-waste">여유율 (손실률)</label>
+                  <div class="input-unit">
+                    <input id="sil-waste" type="number" inputmode="decimal" min="0" max="50" step="1" value="15" required />
+                    <span class="unit">%</span>
+                  </div>
+                  <p class="field-hint">노즐 잔량·헤라 긁어냄 손실 고려(일반 10~20%)</p>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">계산하기</button>
+                <button type="reset" class="btn btn-ghost">초기화</button>
+              </div>
+              <p class="form-error" id="error-silicone" role="alert" hidden></p>
+            </form>
+
+            <div class="result-panel" id="result-silicone" aria-live="polite">
+              <div class="result-head">
+                <span>계산 결과</span>
+                <button type="button" class="btn-copy" data-copy-target="silicone">결과 복사</button>
+              </div>
+              <div class="result-main-grid">
+                <div class="result-metric primary">
+                  <span class="metric-label">필요 카트리지 수</span>
+                  <strong class="metric-value" id="sil-out-count">3 개</strong>
+                </div>
+                <div class="result-metric accent">
+                  <span class="metric-label">여유 포함 총 용량</span>
+                  <strong class="metric-value" id="sil-out-total-ml">621 ml</strong>
+                </div>
+              </div>
+              <dl class="result-breakdown">
+                <div><dt>순수 이론 용량 (여유 제외)</dt><dd id="sil-out-raw-ml">540 ml</dd></div>
+                <div><dt>카트리지 1개당 시공 길이</dt><dd id="sil-out-per-cart">약 8.3 m (이론치)</dd></div>
+                <div><dt>이론상 필요 개수 (올림 전)</dt><dd id="sil-out-exact">2.07 개</dd></div>
+              </dl>
+              <p class="result-note">
+                직사각형 단면(보수적 기준)으로 산출했습니다. 모서리를 삼각형(필렛)으로 얇게 쏘는 경우 실제 사용량은 약 0.5~0.7배 수준일 수 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <h3>사용법</h3>
+              <ol>
+                <li>줄자로 실리콘을 쏠 모든 구간의 길이를 재어 미터(m) 단위로 합산합니다.</li>
+                <li>시공 부위 빠른 선택 버튼으로 대표 폭×깊이를 적용하거나, 실제 줄눈 폭·깊이(mm)를 직접 입력합니다.</li>
+                <li>사용할 카트리지 용량(국내 일반 300ml)과 여유율(기본 15%)을 확인하면 구매해야 할 개수가 나옵니다.</li>
+              </ol>
+            </div>
+
+            <div class="info-box">
+              <h3>계산 근거</h3>
+              <div class="formula-box">
+                <code>부피(ml) = 줄눈 길이(m) × 폭(mm) × 깊이(mm)</code>
+                <code>총 필요량(ml) = 부피 × (1 + 여유율 ÷ 100)</code>
+                <code>카트리지 수 = 올림(총 필요량 ÷ 카트리지 용량)</code>
+              </div>
+              <p>
+                단위 환산을 검증해 보면 <code>1m(=100cm) × 10mm(=1cm) × 10mm(=1cm) = 100cm³ = 100ml</code>로 정확히 일치합니다.
+                따라서 미터·밀리미터 숫자를 그대로 곱하면 곧바로 ml 단위 부피가 나옵니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="caution-box">
+            <h3>주의사항</h3>
+            <ul>
+              <li>기존에 틈이 깊은 창호·외벽 줄눈은 실리콘을 통째로 채우지 말고 <strong>백업재(발포 폴리에틸렌 등)</strong>를 넣어 깊이를 조절해야 내구성과 접착력이 유지되고 자재도 아낄 수 있습니다.</li>
+              <li>욕실·주방은 <strong>바이오(항균) 실리콘</strong>, 외부 창호·방수는 <strong>내후성 비초산(중성) 실리콘</strong> 등 용도에 맞는 제품을 선택하세요.</li>
+              <li>시공 면의 물기, 유분, 기존 낡은 실리콘을 깨끗이 제거한 뒤 작업해야 들뜸·곰팡이 재발을 줄일 수 있습니다.</li>
+            </ul>
+          </div>
+
+          <div class="faq-block">
+            <h3>자주 묻는 질문 (FAQ)</h3>
+            <details>
+              <summary>300ml 카트리지 1개로 대략 몇 미터나 쏠 수 있나요?</summary>
+              <p>6×6mm 직사각형 기준 이론상 약 8.3m, 헤라 마감과 잔량을 감안한 실제 작업 길이는 약 6.5~7.5m 정도입니다. 5×5mm 삼각 코킹이라면 10m 이상도 시공 가능합니다.</p>
+            </details>
+            <details>
+              <summary>초보자는 여유율을 얼마나 잡아야 하나요?</summary>
+              <p>처음 작업하면 노즐을 굵게 자르거나 마감 중 닦아내는 양이 많아지므로 20~25% 정도를 권장합니다. 1개 부족해서 작업을 중단하는 것보다 여유 있게 준비하는 편이 훨씬 안전합니다.</p>
+            </details>
+            <details>
+              <summary>실리콘이 완전히 마르기 전 물을 써도 되나요?</summary>
+              <p>보통 표면 지촉 건조는 30분~1시간이지만 내부 완전 경화에는 24시간(두꺼운 경우 48시간 이상)이 걸립니다. 욕실·싱크대는 최소 하루 정도 물이 닿지 않도록 건조하세요.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- 5. 페인트 소요량 -->
+        <article class="calc-section" id="calc-paint" aria-labelledby="title-paint">
+          <div class="calc-head">
+            <span class="calc-badge">05</span>
+            <div>
+              <h2 id="title-paint">페인트 소요량 계산기</h2>
+              <p class="calc-subtitle">도장 면적(m²)과 칠 횟수, 도료별 도포 면적으로 필요한 리터(L)와 권장 구매 구성을 안내합니다.</p>
+            </div>
+          </div>
+
+          <div class="calc-body">
+            <form class="calc-form" id="form-paint" novalidate>
+              <div class="preset-row" aria-label="도료 종류별 도포면적 빠른 선택">
+                <span class="preset-label">도료 종류</span>
+                <button type="button" class="chip" data-target="paint" data-coverage="10">실내 수성 10</button>
+                <button type="button" class="chip" data-target="paint" data-coverage="8">외부 수성 8</button>
+                <button type="button" class="chip" data-target="paint" data-coverage="10">유성·에나멜 10</button>
+                <button type="button" class="chip" data-target="paint" data-coverage="5">에폭시 바닥 5</button>
+                <button type="button" class="chip" data-target="paint" data-coverage="3">우레탄 방수 3</button>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="paint-area">도장 면적 (1회 기준)</label>
+                  <div class="input-unit">
+                    <input id="paint-area" type="number" inputmode="decimal" min="0.5" step="0.5" value="35" required />
+                    <span class="unit">m²</span>
+                  </div>
+                  <p class="field-hint">문·창문 등 제외할 면적을 뺀 실제 면적</p>
+                </div>
+
+                <div class="field">
+                  <label for="paint-coats">칠 횟수</label>
+                  <div class="input-unit">
+                    <input id="paint-coats" type="number" inputmode="numeric" min="1" max="10" step="1" value="2" required />
+                    <span class="unit">회</span>
+                  </div>
+                  <p class="field-hint">일반 도장은 보통 2회(재도장 포함)</p>
+                </div>
+
+                <div class="field">
+                  <label for="paint-coverage">1L당 도포 면적</label>
+                  <div class="input-unit">
+                    <input id="paint-coverage" type="number" inputmode="decimal" min="0.5" step="0.5" value="9" required />
+                    <span class="unit">m²/L</span>
+                  </div>
+                  <p class="field-hint">제품 설명서의 이론 도포 면적 입력</p>
+                </div>
+
+                <div class="field">
+                  <label for="paint-waste">여유율</label>
+                  <div class="input-unit">
+                    <input id="paint-waste" type="number" inputmode="decimal" min="0" max="50" step="1" value="10" required />
+                    <span class="unit">%</span>
+                  </div>
+                  <p class="field-hint">롤러·트레이 흡수 및 보수용 예비(10~15%)</p>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">계산하기</button>
+                <button type="reset" class="btn btn-ghost">초기화</button>
+              </div>
+              <p class="form-error" id="error-paint" role="alert" hidden></p>
+            </form>
+
+            <div class="result-panel" id="result-paint" aria-live="polite">
+              <div class="result-head">
+                <span>계산 결과</span>
+                <button type="button" class="btn-copy" data-copy-target="paint">결과 복사</button>
+              </div>
+              <div class="result-main-grid">
+                <div class="result-metric primary">
+                  <span class="metric-label">필요 페인트 (여유 포함)</span>
+                  <strong class="metric-value" id="paint-out-liters">8.56 L</strong>
+                </div>
+                <div class="result-metric accent">
+                  <span class="metric-label">총 도장 면적 (누적)</span>
+                  <strong class="metric-value" id="paint-out-total-area">70.0 m²</strong>
+                </div>
+              </div>
+              <dl class="result-breakdown">
+                <div><dt>순수 이론 필요량</dt><dd id="paint-out-raw">7.78 L</dd></div>
+                <div><dt>권장 구매 구성 (18L·4L·1L)</dt><dd id="paint-out-cans">4L × 2통 + 1L × 1통 (총 9L)</dd></div>
+              </dl>
+              <p class="result-note">
+                바탕면이 거칠거나(시멘트·벽돌·석고 노출) 짙은 색을 밝은 색으로 덮을 때는 실제 소요량이 크게 늘 수 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <h3>사용법</h3>
+              <ol>
+                <li>칠할 벽·천장·바닥의 가로×세로 면적을 계산한 뒤 창문·문 등 칠하지 않는 면적을 제외해 입력합니다.</li>
+                <li>도료 종류 빠른 선택을 누르거나 페인트 통에 표기된 1L당 도포 면적(m²/L)을 입력합니다.</li>
+                <li>보통 상도 2회를 기준으로 칠 횟수를 정하고 여유율 10%를 두어 필요한 리터(L)와 구매 통 구성을 확인합니다.</li>
+              </ol>
+            </div>
+
+            <div class="info-box">
+              <h3>계산 근거</h3>
+              <div class="formula-box">
+                <code>총 도장 면적(m²) = 도장 면적 × 칠 횟수</code>
+                <code>기본 필요량(L) = 총 도장 면적 ÷ 1L당 도포 면적</code>
+                <code>여유 포함 필요량(L) = 기본 필요량 × (1 + 여유율 ÷ 100)</code>
+              </div>
+              <p>
+                제조사 도료 사양서에 기재되는 이론 도포 면적은 매끄러운 비흡수성 면 기준 1회 도장 값입니다.
+                현장 롤러·붓 손실을 감안해 10~15% 여유율을 적용하고 시중 규격(18L, 4L, 1L) 조합으로 안내합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="caution-box">
+            <h3>주의사항</h3>
+            <ul>
+              <li><strong>하도(프라이머/젯소) 별도 계산:</strong> 기존 칠과 재질이 다르거나 흡수력이 큰 콘크리트·목재·합판은 하도용 젯소나 프라이머를 별도로 계산해 선행 시공해야 합니다.</li>
+              <li><strong>이론치와 실제 시공량 차이:</strong> 뿜칠(스프레이) 작업이나 질감이 거친 벽면, 옥상 방수 우레탄(도막 두께 중요)은 이론치보다 20~40% 이상 더 소모될 수 있습니다.</li>
+              <li><strong>환기 및 건조 시간:</strong> 유성·에폭시·우레탄 도료는 유해 증기가 발생하므로 충분한 환기와 방독마스크 착용이 필수입니다.</li>
+            </ul>
+          </div>
+
+          <div class="faq-block">
+            <h3>자주 묻는 질문 (FAQ)</h3>
+            <details>
+              <summary>방 벽면 면적은 빠르게 어떻게 계산하나요?</summary>
+              <p><code>(방 둘레 길이 × 천장 높이) - 문·창문 면적</code>으로 계산하면 빠릅니다. 예를 들어 가로 4m, 세로 3m, 높이 2.4m 방이라면 둘레 14m × 2.4m = 33.6m²에서 방문(약 1.8m²)·창문 면적을 빼면 됩니다.</p>
+            </details>
+            <details>
+              <summary>1회만 두껍게 칠하면 페인트를 아낄 수 있나요?</summary>
+              <p>한 번에 두껍게 칠하면 흘러내림, 건조 불량, 균열, 얼룩이 생기기 쉽습니다. 얇고 고르게 2회 나누어 칠하는 것이 훨씬 깔끔하고 오래갑니다.</p>
+            </details>
+            <details>
+              <summary>동일 색상인데 통이 여러 개면 섞어서 써야 하나요?</summary>
+              <p>조색 제품이나 제조 로트(LOT)가 다른 통은 미세한 색상 차이가 날 수 있습니다. 한쪽 벽면 중간에서 색이 바뀌지 않도록 미리 큰 통에 섞거나 모서리 경계에서 통을 교체하세요.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- 6. 타일 개수 -->
+        <article class="calc-section" id="calc-tile" aria-labelledby="title-tile">
+          <div class="calc-head">
+            <span class="calc-badge">06</span>
+            <div>
+              <h2 id="title-tile">타일 개수 계산기</h2>
+              <p class="calc-subtitle">시공 면적(m²), 타일 규격(mm), 줄눈 간격, 여유율로 필요한 타일 장수와 박스 수를 계산합니다.</p>
+            </div>
+          </div>
+
+          <div class="calc-body">
+            <form class="calc-form" id="form-tile" novalidate>
+              <div class="preset-row" aria-label="대표 타일 규격 빠른 선택">
+                <span class="preset-label">대표 규격</span>
+                <button type="button" class="chip" data-target="tile" data-w="200" data-h="200">200×200</button>
+                <button type="button" class="chip" data-target="tile" data-w="300" data-h="300">300×300</button>
+                <button type="button" class="chip" data-target="tile" data-w="300" data-h="600">300×600</button>
+                <button type="button" class="chip" data-target="tile" data-w="600" data-h="600">600×600</button>
+                <button type="button" class="chip" data-target="tile" data-w="600" data-h="1200">600×1200</button>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="tile-area">시공 면적</label>
+                  <div class="input-unit">
+                    <input id="tile-area" type="number" inputmode="decimal" min="0.1" step="0.5" value="12" required />
+                    <span class="unit">m²</span>
+                  </div>
+                  <p class="field-hint">벽·바닥 합산 면적 (1평 ≈ 3.31m²)</p>
+                </div>
+
+                <div class="field">
+                  <label for="tile-waste">여유율 (로스율)</label>
+                  <div class="input-unit">
+                    <input id="tile-waste" type="number" inputmode="decimal" min="0" max="50" step="1" value="10" required />
+                    <span class="unit">%</span>
+                  </div>
+                  <p class="field-hint">일반 10%, 대각선·코너 많음/대형 15%</p>
+                </div>
+
+                <div class="field">
+                  <label for="tile-width">타일 가로</label>
+                  <div class="input-unit">
+                    <input id="tile-width" type="number" inputmode="numeric" min="10" step="10" value="300" required />
+                    <span class="unit">mm</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="tile-height">타일 세로</label>
+                  <div class="input-unit">
+                    <input id="tile-height" type="number" inputmode="numeric" min="10" step="10" value="300" required />
+                    <span class="unit">mm</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="tile-grout">줄눈(메지) 간격</label>
+                  <div class="input-unit">
+                    <input id="tile-grout" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="2" required />
+                    <span class="unit">mm</span>
+                  </div>
+                  <p class="field-hint">타일 사이 간격 (일반 1.5~3mm)</p>
+                </div>
+
+                <div class="field">
+                  <label for="tile-per-box">박스당 매수 (선택)</label>
+                  <div class="input-unit">
+                    <input id="tile-per-box" type="number" inputmode="numeric" min="0" step="1" value="10" />
+                    <span class="unit">장/박스</span>
+                  </div>
+                  <p class="field-hint">0 입력 시 박스 계산 생략</p>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">계산하기</button>
+                <button type="reset" class="btn btn-ghost">초기화</button>
+              </div>
+              <p class="form-error" id="error-tile" role="alert" hidden></p>
+            </form>
+
+            <div class="result-panel" id="result-tile" aria-live="polite">
+              <div class="result-head">
+                <span>계산 결과</span>
+                <button type="button" class="btn-copy" data-copy-target="tile">결과 복사</button>
+              </div>
+              <div class="result-main-grid">
+                <div class="result-metric primary">
+                  <span class="metric-label">필요 장수 (여유 포함)</span>
+                  <strong class="metric-value" id="tile-out-total">145 장</strong>
+                </div>
+                <div class="result-metric accent">
+                  <span class="metric-label">예상 구매 박스 수</span>
+                  <strong class="metric-value" id="tile-out-boxes">15 박스</strong>
+                </div>
+              </div>
+              <dl class="result-breakdown">
+                <div><dt>기본 필요 장수 (여유 제외)</dt><dd id="tile-out-base">132 장</dd></div>
+                <div><dt>여유분 장수</dt><dd id="tile-out-extra">13 장</dd></div>
+                <div><dt>1m²당 소요 장수 (참고)</dt><dd id="tile-out-per-m2">약 11.0 장/m²</dd></div>
+                <div><dt>타일 1장 순수 면적</dt><dd id="tile-out-one-area">0.090 m²</dd></div>
+              </dl>
+              <p class="result-note">
+                실제 주문은 같은 로트(색상/톤 번호) 기준으로 박스 단위로 진행하며, 추후 파손 보수를 위해 몇 장은 남겨두는 것이 좋습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <h3>사용법</h3>
+              <ol>
+                <li>시공할 벽면 또는 바닥 면적(m²)을 입력합니다. 창호·샤워부스 등 제외 구역이 크다면 빼고 입력합니다.</li>
+                <li>대표 규격 버튼을 누르거나 타일 가로·세로(mm)와 줄눈 간격(mm)을 직접 입력합니다.</li>
+                <li>시공 패턴에 맞는 여유율과 1박스당 매수를 입력하면 필요 장수와 주문 박스 수가 계산됩니다.</li>
+              </ol>
+            </div>
+
+            <div class="info-box">
+              <h3>계산 근거</h3>
+              <div class="formula-box">
+                <code>1장 시공 면적(m²) = ((가로 + 줄눈) ÷ 1,000) × ((세로 + 줄눈) ÷ 1,000)</code>
+                <code>기본 장수 = 올림(시공 면적 ÷ 1장 시공 면적)</code>
+                <code>여유 포함 장수 = 올림((시공 면적 ÷ 1장 시공 면적) × (1 + 여유율 ÷ 100))</code>
+              </div>
+              <p>
+                줄눈(메지) 간격을 타일 치수에 더해 계산하므로 실제 시공 배열과 더 가깝습니다.
+                여유율 미포함 기본 수치와 여유분 장수를 함께 보여 주어 발주 수량을 쉽게 검토할 수 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="caution-box">
+            <h3>주의사항</h3>
+            <ul>
+              <li>타일은 박스 단위로 판매되는 경우가 많으며, 추가 주문 시 생산 로트(LOT)가 달라져 미세한 색상·광택 차이가 생길 수 있습니다.</li>
+              <li><strong>대형 타일(600×600 이상)</strong>이나 좁은 욕실처럼 절단이 많이 발생하는 공간은 15% 이상의 넉넉한 여유율을 권장합니다.</li>
+              <li>타일 본드(세라픽스·압착시멘트), 줄눈제(백시멘트/아덱스 등), 방수재는 별도 물량으로 준비해야 합니다.</li>
+            </ul>
+          </div>
+
+          <div class="faq-block">
+            <h3>자주 묻는 질문 (FAQ)</h3>
+            <details>
+              <summary>여유율은 보통 몇 %를 잡으면 되나요?</summary>
+              <p>일반 일자(격자) 시공은 10%, 모서리가 많은 욕실이나 어긋난(벽돌) 시공은 12~15%, 대각선(헤링본·마름모) 패턴은 15~20%를 잡는 것이 안전합니다.</p>
+            </details>
+            <details>
+              <summary>박스로 주문한 뒤 남은 타일은 반품이 되나요?</summary>
+              <p>업체마다 정책이 다르며, 낱장 반품이나 개봉된 박스는 불가능한 경우가 많습니다. 미개봉 박스만 반품 가능한지, 파손·누수 보수용으로 몇 장 보관할지를 미리 고려하세요.</p>
+            </details>
+            <details>
+              <summary>줄눈 간격을 0으로 두면 결과가 많이 달라지나요?</summary>
+              <p>소형 타일(예: 100×100mm)에 3mm 줄눈을 쓰면 면적 차이가 약 6% 가까이 납니다. 반대로 600×600mm 대형 타일은 2mm 줄눈의 영향이 약 0.7%로 작습니다.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+
+      <!-- 광고 자리: 하단 콘텐츠와 소개 섹션 사이 반응형 배너 영역 (추후 광고 코드 삽입 위치) -->
+
+      <!-- 소개 섹션 -->
+      <section class="site-section" id="about" aria-labelledby="title-about">
+        <div class="container">
+          <div class="section-card">
+            <p class="eyebrow">사이트 소개</p>
+            <h2 id="title-about">생활수리·시설관리 실무 계산기에 대해</h2>
+            <p class="lead">
+              본 사이트는 건물·시설관리 담당자, 소상공인, 인테리어·설비 작업자, 그리고 셀프 수리를 준비하는 분들이
+              현장에서 자주 찾는 6가지 기본 계산을 한곳에서 빠르고 정확하게 확인할 수 있도록 만든 순수 정적 웹 도구입니다.
+            </p>
+            <div class="about-grid">
+              <div class="about-item">
+                <h3>빠르고 가벼운 순수 웹</h3>
+                <p>외부 라이브러리나 무거운 추적 스크립트 없이 HTML·CSS·JavaScript만으로 제작되어 모바일 현장 데이터 환경에서도 즉시 열립니다.</p>
+              </div>
+              <div class="about-item">
+                <h3>투명한 공식과 안전 기준</h3>
+                <p>단순 결과만 보여주지 않고 모든 계산기의 산출 공식, 대표 규격 참고표, 현장 주의사항, 자주 묻는 질문을 함께 제공합니다.</p>
+              </div>
+              <div class="about-item">
+                <h3>참고용 활용 안내</h3>
+                <p>계산 결과는 실무 어림 산정과 자재 발주 참고용입니다. 특히 전기 배선·차단기 등 안전과 법규가 직결된 작업은 반드시 유자격 전문가의 검토와 시공을 거치세요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 개인정보처리방침 섹션 -->
+      <section class="site-section" id="privacy" aria-labelledby="title-privacy">
+        <div class="container">
+          <div class="section-card privacy-card">
+            <p class="eyebrow">Privacy Policy</p>
+            <h2 id="title-privacy">개인정보처리방침</h2>
+            <p class="policy-meta">시행일: 2026년 12월 20일</p>
+
+            <div class="policy-list">
+              <div>
+                <h3>1. 개인정보의 수집 및 이용</h3>
+                <p>본 사이트는 회원가입, 로그인, 게시판 등의 기능이 없으며 이름·연락처·이메일 등 어떠한 개인정보도 수집하거나 저장하지 않습니다.</p>
+              </div>
+              <div>
+                <h3>2. 입력 데이터의 처리 방식</h3>
+                <p>사용자가 각 계산기에 입력하는 모든 수치(소비전력, 전류, 면적, 규격 등)는 사용자의 웹 브라우저 내부에서만 즉시 계산되며, 외부 서버로 전송되거나 기록되지 않습니다.</p>
+              </div>
+              <div>
+                <h3>3. 쿠키 및 웹 분석 도구</h3>
+                <p>본 사이트는 현재 쿠키(Cookie), 로컬 스토리지 추적, 외부 웹 분석 도구를 사용하지 않습니다. 향후 사이트 운영상 필요에 의해 변경될 경우 본 방침에 사전 공지합니다.</p>
+              </div>
+              <div>
+                <h3>4. 외부 광고 게재 안내</h3>
+                <p>현재 본 사이트에는 외부 광고 스크립트가 삽입되어 있지 않습니다. 추후 Google AdSense 등 제3자 광고 서비스가 도입될 경우, 해당 서비스의 쿠키 사용 및 맞춤형 광고 거부 방법과 함께 본 개인정보처리방침을 업데이트하겠습니다.</p>
+              </div>
+              <div>
+                <h3>5. 방침 변경 및 책임 한계</h3>
+                <p>본 방침은 법령이나 서비스 구성 변경에 따라 수정될 수 있으며, 변경 사항은 이 페이지에 게시됩니다. 계산기의 결과는 참고용이며 이를 바탕으로 한 시공·안전·금전적 판단에 대한 최종 확인 책임은 사용자에게 있습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 광고 자리: 푸터 상단 배너 영역 (추후 광고 코드 삽입 위치) -->
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>생활수리·시설관리 실무 계산기 모음</strong>
+          <p>모든 계산은 브라우저에서 즉시 처리되며 입력값은 서버로 전송되지 않습니다.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#top">맨 위로</a>
+          <a href="#calculators">계산기 목록</a>
+          <a href="#about">소개</a>
+          <a href="#privacy">개인정보처리방침</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
