@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영상 옷 교체 편집 도구</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#dfe5f0;--brand:#3157d5;--brand2:#7c3aed;--ok:#087f5b;--warn:#fff4d6;--warnline:#f0c94a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#1d2b64,#3157d5 55%,#7c3aed);color:#fff;padding:28px 18px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}header h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}header p{margin:0;opacity:.92;line-height:1.55}
+main{padding:18px 0 40px}.grid{display:grid;grid-template-columns:1.25fr .85fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 22px rgba(23,32,51,.05);margin-bottom:16px}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:18px 0 8px}.muted{color:var(--muted);font-size:14px;line-height:1.55}.notice{background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:12px 14px;line-height:1.55;font-size:14px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}input[type=text],input[type=url],input[type=password],textarea,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}textarea{min-height:86px;resize:vertical}
+button,.filebtn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:#e8edf8;color:#24365e;display:inline-flex;align-items:center;justify-content:center;gap:6px}button:hover,.filebtn:hover{filter:brightness(.97)}button.primary{background:var(--brand);color:#fff}button.purple{background:var(--brand2);color:#fff}button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>*{flex:0 1 auto}.grow{flex:1 1 180px}
+video,.ytbox{width:100%;aspect-ratio:16/9;background:#0b1020;border-radius:14px;overflow:hidden}.ytbox iframe{width:100%;height:100%;border:0}.empty{display:grid;place-items:center;color:#cbd5e1;height:100%;text-align:center;padding:20px;line-height:1.6}
+input[type=range]{width:100%}.time{font-variant-numeric:tabular-nums;font-weight:700}.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.segbox{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}
+.canvaswrap{position:relative;background:#111827;border-radius:14px;overflow:hidden;min-height:220px}.canvaswrap canvas{display:block;width:100%;height:auto}.canvaswrap canvas#maskCanvas{position:absolute;inset:0;height:100%;touch-action:none;cursor:crosshair}.canvasempty{color:#cbd5e1;text-align:center;padding:70px 18px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#eef2ff;color:#2b3f8f;border:1px solid #c7d2fe}.chip.active{background:var(--brand);color:#fff}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare figure{margin:0}.compare figcaption{font-weight:800;margin-bottom:6px}.afterbox{aspect-ratio:16/9;border:2px dashed #b6c2d9;border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:18px;line-height:1.6;background:#f8fafc}.compare img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#111827;border-radius:14px}
+.status{font-size:14px;line-height:1.55;background:#f0fdf7;border:1px solid #a7e8c8;border-radius:10px;padding:10px 12px;display:none}.status.show{display:block}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfcfe}summary{font-weight:800;cursor:pointer}code{background:#eef2f7;padding:1px 5px;border-radius:5px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.seg{grid-template-columns:1fr}button,.filebtn{min-height:44px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>영상 옷 교체 편집 도구</h1>
+<p>영상에서 바꿀 구간과 옷 영역을 지정하고, 원하는 옷을 문장으로 적어 변환 작업 파일로 내보냅니다.</p>
+</div></header>
+<main class="wrap">
+<div class="notice" style="margin-bottom:16px"><strong>먼저 알아둘 점:</strong> 이 화면만으로는 옷이 실제로 바뀌지 않습니다. 구간·옷 영역·프롬프트를 준비하는 편집 도구이며, 실제 영상 변환은 별도의 유료 영상 편집 API를 연결한 뒤 실행할 수 있습니다. 유튜브 영상은 링크로 미리보기만 가능하고, 프레임 캡처와 마스크 작업은 직접 보유한 동영상 파일로 해야 합니다.</div>
+<div class="grid">
+<section>
+<div class="card">
+<h2>1. 영상 불러오기</h2>
+<label for="videoFile">동영상 파일</label>
+<div class="row"><label class="filebtn primary" for="videoFile" style="margin:0">파일 선택</label><span id="fileName" class="muted">선택된 파일 없음</span></div>
+<input id="videoFile" type="file" accept="video/*" hidden>
+<label for="youtubeUrl">유튜브 쇼츠 링크 (붙여넣으면 바로 재생)</label>
+<div class="row"><input id="youtubeUrl" class="grow" type="url" placeholder="유튜브 쇼츠 링크 붙여넣기"><button id="loadYoutube" type="button">미리보기</button></div>
+<p class="muted">유튜브 영상을 내려받거나 프레임을 추출하는 기능은 넣지 않았습니다. 본인 영상 파일이 있으면 위에서 불러오세요.</p>
+<div id="playerArea">
+<video id="video" controls playsinline style="display:none"></video>
+<div id="ytBox" class="ytbox" style="display:none"></div>
+<div id="playerEmpty" class="ytbox"><div class="empty">동영상 파일을 선택하면 여기에 표시됩니다.</div></div>
+</div>
+<h3>재생과 구간 지정</h3>
+<div class="row">
+<button id="playBtn" class="primary" type="button" disabled>재생</button>
+<button id="backBtn" type="button" disabled>−5초</button>
+<button id="forwardBtn" type="button" disabled>+5초</button>
+<span class="time"><span id="curTime">00:00.0</span> / <span id="durTime">00:00.0</span></span>
+</div>
+<input id="seek" type="range" min="0" max="1000" value="0" disabled aria-label="재생 위치">
+<div class="seg">
+<div class="segbox"><strong>시작 지점</strong><p class="time" id="startLabel">미지정</p><button id="setStart" type="button" disabled>현재 위치로 지정</button></div>
+<div class="segbox"><strong>끝 지점</strong><p class="time" id="endLabel">미지정</p><button id="setEnd" type="button" disabled>현재 위치로 지정</button></div>
+</div>
+<label style="font-weight:400"><input id="loopSegment" type="checkbox"> 지정 구간 반복 재생</label>
+</div>
+
+<div class="card">
+<h2>2. 프레임 캡처와 옷 영역 칠하기</h2>
+<div class="row">
+<button id="captureBtn" class="primary" type="button" disabled>현재 프레임 캡처</button>
+<button id="downloadCapture" type="button" disabled>캡처 이미지 다운로드</button>
+<button id="downloadMask" type="button" disabled>마스크 이미지 다운로드</button>
+</div>
+<p class="muted">캡처한 화면에서 바꿀 옷 부분만 붉게 칠하세요. 얼굴·손·배경은 칠하지 않는 것이 좋습니다.</p>
+<div class="canvaswrap" id="canvasWrap">
+<div class="canvasempty" id="canvasEmpty">아직 캡처한 프레임이 없습니다.</div>
+<canvas id="frameCanvas" style="display:none"></canvas>
+<canvas id="maskCanvas" style="display:none"></canvas>
+</div>
+<h3>브러시</h3>
+<div class="row">
+<button id="brushBtn" class="primary" type="button">칠하기</button>
+<button id="eraseBtn" type="button">지우개</button>
+<button id="undoBtn" type="button">한 단계 되돌리기</button>
+<button id="clearMask" type="button">마스크 전체 지우기</button>
+</div>
+<label for="brushSize">브러시 크기 <span id="brushSizeLabel">36</span>px</label>
+<input id="brushSize" type="range" min="6" max="120" value="36">
+</div>
+</section>
+
+<aside>
+<div class="card">
+<h2>3. 바꿀 옷 적기</h2>
+<label for="prompt">프롬프트</label>
+<textarea id="prompt" placeholder="예: 빨간 드레스로 바꿔줘"></textarea>
+<p class="muted">옷 종류·색·재질·길이를 구체적으로 적을수록 변환 지시가 분명해집니다. 인물·얼굴·배경은 그대로 두라는 조건은 작업 파일에 함께 넣습니다.</p>
+<h3>빠른 선택</h3>
+<div class="chips" id="templates">
+<button class="chip" type="button" data-prompt="검은 정장과 흰 셔츠로 바꿔줘">정장</button>
+<button class="chip" type="button" data-prompt="빨간 드레스로 바꿔줘">빨간 드레스</button>
+<button class="chip" type="button" data-prompt="전통 한복으로 바꿔줘">한복</button>
+<button class="chip" type="button" data-prompt="청바지와 흰 티셔츠 캐주얼로 바꿔줘">캐주얼</button>
+<button class="chip" type="button" data-prompt="겨울 코트와 목도리로 바꿔줘">겨울 코트</button>
+<button class="chip" type="button" data-prompt="운동복으로 바꿔줘">운동복</button>
+</div>
+<label for="negativePrompt">바꾸지 말 것</label>
+<input id="negativePrompt" type="text" value="얼굴, 머리, 손, 몸의 움직임, 배경, 조명은 그대로 유지">
+</div>
+
+<div class="card">
+<h2>4. 변환 작업 파일</h2>
+<p class="muted">구간, 캡처 이미지, 옷 영역 마스크, 프롬프트를 하나의 JSON 파일로 내보냅니다. 이후 영상 편집 API 연결 단계에서 이 파일을 입력으로 사용합니다.</p>
+<div class="row">
+<button id="exportJob" class="purple" type="button">작업 파일(JSON) 내보내기</button>
+<label class="filebtn" for="importJob" style="margin:0">작업 파일 불러오기</label>
+<input id="importJob" type="file" accept="application/json,.json" hidden>
+</div>
+<p id="jobStatus" class="status" style="margin-top:12px"></p>
+</div>
+
+<div class="card">
+<h2>5. 변환 서비스 연결 준비</h2>
+<label for="provider">사용할 서비스</label>
+<select id="provider">
+<option value="">아직 정하지 않음</option>
+<option value="runway">Runway</option>
+<option value="kling">Kling</option>
+<option value="replicate">Replicate</option>
+<option value="other">기타 영상 편집 API</option>
+</select>
+<label for="apiKey">API 키</label>
+<input id="apiKey" type="password" autocomplete="off" placeholder="연결할 때만 입력">
+<p class="muted">키는 이 브라우저의 로컬 저장소에만 저장되며 파일로 내보내지 않습니다. 공용 컴퓨터에서는 입력하지 마세요. 키를 저장해도 이 화면에서 바로 변환이 실행되지는 않습니다. 서비스별 요청 형식을 연결하는 작업이 따로 필요합니다.</p>
+<div class="row"><button id="saveKey" type="button">브라우저에 저장</button><button id="deleteKey" type="button">저장한 키 지우기</button></div>
+<p id="keyStatus" class="status" style="margin-top:12px"></p>
+<details style="margin-top:14px"><summary>연결 순서</summary>
+<ol class="muted">
+<li>사용할 영상 편집 서비스에서 계정과 결제 수단을 등록합니다.</li>
+<li>개발자 화면에서 API 키를 발급받습니다.</li>
+<li>이 화면에 키를 저장하고, 서비스 요청 형식을 앱에 연결합니다.</li>
+<li>짧은 구간으로 먼저 시험한 뒤 비용과 결과를 확인합니다.</li>
+</ol>
+<p class="muted">자세한 비용과 주의점은 함께 제공되는 <code>사용가이드.md</code>를 보세요.</p>
+</details>
+</div>
+<div class="card">
+<h2>6. A2E.AI로 변환 요청</h2>
+<p class="muted">A2E.AI Wan 3.0으로 변환을 요청합니다. 유튜브 쇼츠 링크를 그대로 참고 영상으로 쓸 수 있습니다(참고 영상 15초 이하).</p>
+<label for="a2eToken">A2E API 토큰</label>
+<input id="a2eToken" type="password" autocomplete="off" placeholder="sk_... (브라우저에만 저장)">
+<div class="row" style="margin-top:8px"><button id="a2eSaveToken" type="button">토큰 저장</button><button id="a2eDeleteToken" type="button">토큰 지우기</button></div>
+<label for="a2eRefs">참고 영상·이미지 URL</label>
+<textarea id="a2eRefs" placeholder="https://.../video.mp4"></textarea>
+<label for="a2ePrompt">A2E 프롬프트 (수정 가능)</label>
+<textarea id="a2ePrompt" placeholder="위 프롬프트를 적고 아래 버튼을 누르면 자동 구성됩니다"></textarea>
+<button id="a2eCompose" type="button">옷 교체 지시문으로 구성</button>
+<div class="seg" style="margin-top:12px">
+<div><label for="a2eModel">모델</label><select id="a2eModel"><option value="wan3.0-video" selected>wan3.0-video</option><option value="wan3.0-video-prime">wan3.0-video-prime (빠름·고가)</option></select></div>
+<div><label for="a2eDuration">길이(초)</label><select id="a2eDuration"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<div><label for="a2eAspect">화면 비율</label><select id="a2eAspect"><option>16:9</option><option selected>9:16</option><option>1:1</option><option>4:3</option><option>3:4</option></select></div>
+<div><label for="a2eResolution">해상도</label><select id="a2eResolution"><option value="720P" selected>720P</option><option value="1080P">1080P</option><option value="480P">480P</option></select></div>
+</div>
+<div class="row" style="margin-top:14px">
+<button id="a2eStart" class="primary" type="button">A2E로 변환 요청</button>
+<button id="a2eCheck" type="button" disabled>상태 조회</button>
+</div>
+<p class="muted">작업 ID: <span id="a2eTaskId">없음</span></p>
+<p id="a2eStatus" class="status"></p>
+<div id="a2eResult" style="margin-top:12px"></div>
+</div>
+</aside>
+</div>
+
+<section class="card">
+<h2>변환 전 / 후 비교</h2>
+<div class="compare">
+<figure><figcaption>변환 전</figcaption><div id="beforeBox" class="afterbox">프레임을 캡처하면 여기에 표시됩니다.</div></figure>
+<figure><figcaption>변환 후</figcaption><div class="afterbox">아직 변환 서비스가 연결되지 않았습니다.<br>연결 후 결과 영상의 같은 장면이 여기에 표시될 자리입니다.</div></figure>
+</div>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var video=$("video"),fileInput=$("videoFile"),seek=$("seek");
+var startSec=null,endSec=null,captured=false,mode="brush",drawing=false,last=null,undoStack=[];
+function fmt(s){if(!isFinite(s)||s==null)return"미지정";var m=Math.floor(s/60),sec=s-m*60;return String(m).padStart(2,"0")+":"+(sec<10?"0":"")+sec.toFixed(1)}
+function show(el,msg){el.textContent=msg;el.classList.add("show")}
+function setVideoEnabled(on){["playBtn","backBtn","forwardBtn","seek","setStart","setEnd","captureBtn"].forEach(function(id){$(id).disabled=!on})}
+fileInput.addEventListener("change",function(){
+  var f=fileInput.files[0];if(!f)return;
+  if(video.dataset.url)URL.revokeObjectURL(video.dataset.url);
+  var url=URL.createObjectURL(f);video.dataset.url=url;video.src=url;
+  $("fileName").textContent=f.name;video.style.display="block";$("ytBox").style.display="none";$("playerEmpty").style.display="none";
+  startSec=null;endSec=null;$("startLabel").textContent="미지정";$("endLabel").textContent="미지정";
+});
+video.addEventListener("loadedmetadata",function(){setVideoEnabled(true);$("durTime").textContent=fmt(video.duration)});
+video.addEventListener("timeupdate",function(){
+  $("curTime").textContent=fmt(video.currentTime);
+  if(video.duration)seek.value=Math.round(video.currentTime/video.duration*1000);
+  if($("loopSegment").checked&&startSec!=null&&endSec!=null&&video.currentTime>=endSec){video.currentTime=startSec;video.play()}
+});
+video.addEventListener("play",function(){$("playBtn").textContent="일시정지"});
+video.addEventListener("pause",function(){$("playBtn").textContent="재생"});
+$("playBtn").addEventListener("click",function(){if(video.paused)video.play();else video.pause()});
+$("backBtn").addEventListener("click",function(){video.currentTime=Math.max(0,video.currentTime-5)});
+$("forwardBtn").addEventListener("click",function(){video.currentTime=Math.min(video.duration||0,video.currentTime+5)});
+seek.addEventListener("input",function(){if(video.duration)video.currentTime=seek.value/1000*video.duration});
+$("setStart").addEventListener("click",function(){startSec=video.currentTime;$("startLabel").textContent=fmt(startSec);if(endSec!=null&&endSec<=startSec){endSec=null;$("endLabel").textContent="미지정"}});
+$("setEnd").addEventListener("click",function(){if(startSec!=null&&video.currentTime<=startSec){alert("끝 지점은 시작 지점보다 뒤여야 합니다.");return}endSec=video.currentTime;$("endLabel").textContent=fmt(endSec)});
+
+function youtubeId(url){
+  try{var u=new URL(url);
+    if(u.hostname.indexOf("youtu.be")>=0)return u.pathname.slice(1).split("/")[0];
+    if(u.searchParams.get("v"))return u.searchParams.get("v");
+    var p=u.pathname.split("/");var i=p.indexOf("shorts");if(i>=0)return p[i+1];
+    i=p.indexOf("embed");if(i>=0)return p[i+1];
+  }catch(e){}
+  return "";
+}
+$("youtubeUrl").addEventListener("paste",function(){setTimeout(function(){$("loadYoutube").click()},50)});
+$("youtubeUrl").addEventListener("change",function(){$("loadYoutube").click()});
+$("loadYoutube").addEventListener("click",function(){
+  var id=youtubeId($("youtubeUrl").value.trim());
+  if(!id){alert("유튜브 링크 형식을 확인해 주세요.");return}
+  video.pause();video.style.display="none";$("playerEmpty").style.display="none";
+  var box=$("ytBox");box.style.display="block";
+  box.innerHTML='<iframe title="유튜브 미리보기" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&playsinline=1&rel=0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+  setVideoEnabled(false);
+  var link=$("youtubeUrl").value.trim();
+  if(link&&$("a2eRefs").value.indexOf(link)<0)$("a2eRefs").value=link;
+});
+
+var frame=$("frameCanvas"),mask=$("maskCanvas"),fctx=frame.getContext("2d"),mctx=mask.getContext("2d");
+$("captureBtn").addEventListener("click",function(){
+  if(!video.videoWidth){alert("영상이 아직 준비되지 않았습니다.");return}
+  var maxW=1280,scale=Math.min(1,maxW/video.videoWidth);
+  frame.width=mask.width=Math.round(video.videoWidth*scale);
+  frame.height=mask.height=Math.round(video.videoHeight*scale);
+  fctx.drawImage(video,0,0,frame.width,frame.height);
+  mctx.clearRect(0,0,mask.width,mask.height);undoStack=[];captured=true;
+  frame.style.display="block";mask.style.display="block";$("canvasEmpty").style.display="none";
+  $("downloadCapture").disabled=false;$("downloadMask").disabled=false;
+  var img=document.createElement("img");img.src=frame.toDataURL("image/png");img.alt="변환 전 캡처";
+  var before=$("beforeBox");before.replaceWith(img);img.id="beforeBox";
+});
+function download(dataUrl,name){var a=document.createElement("a");a.href=dataUrl;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$("downloadCapture").addEventListener("click",function(){if(captured)download(frame.toDataURL("image/png"),"capture.png")});
+function maskExportCanvas(){
+  var c=document.createElement("canvas");c.width=mask.width;c.height=mask.height;var x=c.getContext("2d");
+  x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);
+  var src=mctx.getImageData(0,0,mask.width,mask.height),out=x.createImageData(mask.width,mask.height);
+  for(var i=0;i<src.data.length;i+=4){var on=src.data[i+3]>10?255:0;out.data[i]=on;out.data[i+1]=on;out.data[i+2]=on;out.data[i+3]=255}
+  x.putImageData(out,0,0);return c;
+}
+$("downloadMask").addEventListener("click",function(){if(captured)download(maskExportCanvas().toDataURL("image/png"),"mask.png")});
+
+function setMode(next){mode=next;$("brushBtn").className=mode==="brush"?"primary":"";$("eraseBtn").className=mode==="erase"?"primary":""}
+$("brushBtn").addEventListener("click",function(){setMode("brush")});
+$("eraseBtn").addEventListener("click",function(){setMode("erase")});
+$("brushSize").addEventListener("input",function(){$("brushSizeLabel").textContent=$("brushSize").value});
+$("clearMask").addEventListener("click",function(){if(!captured)return;pushUndo();mctx.clearRect(0,0,mask.width,mask.height)});
+function pushUndo(){if(!captured)return;undoStack.push(mask.toDataURL());if(undoStack.length>20)undoStack.shift()}
+$("undoBtn").addEventListener("click",function(){
+  var prev=undoStack.pop();if(!prev)return;var img=new Image();
+  img.onload=function(){mctx.clearRect(0,0,mask.width,mask.height);mctx.drawImage(img,0,0)};img.src=prev;
+});
+function pos(e){var r=mask.getBoundingClientRect();return{x:(e.clientX-r.left)*mask.width/r.width,y:(e.clientY-r.top)*mask.height/r.height}}
+function stroke(a,b){
+  mctx.save();mctx.lineCap="round";mctx.lineJoin="round";
+  mctx.lineWidth=Number($("brushSize").value)*(mask.width/Math.max(1,mask.getBoundingClientRect().width));
+  if(mode==="erase"){mctx.globalCompositeOperation="destination-out";mctx.strokeStyle="rgba(0,0,0,1)"}
+  else{mctx.globalCompositeOperation="source-over";mctx.strokeStyle="rgba(255,45,85,0.55)"}
+  mctx.beginPath();mctx.moveTo(a.x,a.y);mctx.lineTo(b.x,b.y);mctx.stroke();mctx.restore();
+}
+mask.addEventListener("pointerdown",function(e){if(!captured)return;pushUndo();drawing=true;last=pos(e);mask.setPointerCapture(e.pointerId);stroke(last,last)});
+mask.addEventListener("pointermove",function(e){if(!drawing)return;var p=pos(e);stroke(last,p);last=p});
+["pointerup","pointercancel"].forEach(function(ev){mask.addEventListener(ev,function(){drawing=false;last=null})});
+
+document.querySelectorAll("#templates .chip").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll("#templates .chip").forEach(function(b){b.classList.remove("active")});
+    btn.classList.add("active");$("prompt").value=btn.dataset.prompt;
+  });
+});
+
+$("exportJob").addEventListener("click",function(){
+  var prompt=$("prompt").value.trim();
+  if(!prompt){alert("바꿀 옷을 프롬프트에 적어 주세요.");$("prompt").focus();return}
+  var job={
+    format:"video-outfit-job",version:1,createdAt:new Date().toISOString(),
+    source:{fileName:fileInput.files[0]?fileInput.files[0].name:"",youtubeUrl:$("youtubeUrl").value.trim()},
+    segment:{startSec:startSec,endSec:endSec},
+    prompt:prompt,negativePrompt:$("negativePrompt").value.trim(),
+    keepUnchanged:["face","hair","hands","body motion","background","lighting"],
+    capturePng:captured?frame.toDataURL("image/png"):"",
+    maskPng:captured?maskExportCanvas().toDataURL("image/png"):"",
+    note:"Actual conversion requires a connected video editing API."
+  };
+  var blob=new Blob([JSON.stringify(job,null,2)],{type:"application/json"});
+  var url=URL.createObjectURL(blob);download(url,"video-outfit-job.json");
+  setTimeout(function(){URL.revokeObjectURL(url)},1000);
+  show($("jobStatus"),"작업 파일을 내보냈습니다. API 키는 파일에 들어 있지 않습니다.");
+});
+$("importJob").addEventListener("change",function(){
+  var f=$("importJob").files[0];if(!f)return;
+  f.text().then(function(text){
+    var job=JSON.parse(text);
+    if(job.format!=="video-outfit-job")throw new Error("format");
+    $("prompt").value=job.prompt||"";$("negativePrompt").value=job.negativePrompt||"";
+    startSec=job.segment?job.segment.startSec:null;endSec=job.segment?job.segment.endSec:null;
+    $("startLabel").textContent=fmt(startSec);$("endLabel").textContent=fmt(endSec);
+    if(job.source&&job.source.youtubeUrl)$("youtubeUrl").value=job.source.youtubeUrl;
+    show($("jobStatus"),"작업 파일을 불러왔습니다. 영상 파일과 마스크는 보안상 다시 선택·확인해 주세요.");
+  }).catch(function(){alert("작업 파일 형식이 올바르지 않습니다.")});
+});
+
+var savedProvider=localStorage.getItem("videoOutfitProvider")||"";
+var savedKey=localStorage.getItem("videoOutfitApiKey")||"";
+if(savedProvider)$("provider").value=savedProvider;
+if(savedKey)$("apiKey").value=savedKey;
+$("saveKey").addEventListener("click",function(){
+  localStorage.setItem("videoOutfitProvider",$("provider").value);
+  localStorage.setItem("videoOutfitApiKey",$("apiKey").value.trim());
+  show($("keyStatus"),"이 브라우저에만 저장했습니다. 실제 변환 실행은 서비스 연결 작업 후 가능합니다.");
+});
+$("deleteKey").addEventListener("click",function(){
+  localStorage.removeItem("videoOutfitProvider");localStorage.removeItem("videoOutfitApiKey");
+  $("apiKey").value="";$("provider").value="";
+  show($("keyStatus"),"저장한 키를 지웠습니다.");
+});
+
+// A2E.AI 연결
+var A2E_BASE="https://api.a2e.ai",a2eTask=null,a2eTimer=null;
+var savedA2e=localStorage.getItem("videoOutfitA2eToken")||"";
+if(savedA2e)$("a2eToken").value=savedA2e;
+$("a2eSaveToken").addEventListener("click",function(){
+  localStorage.setItem("videoOutfitA2eToken",$("a2eToken").value.trim());
+  show($("a2eStatus"),"토큰을 이 브라우저에만 저장했습니다.");
+});
+$("a2eDeleteToken").addEventListener("click",function(){
+  localStorage.removeItem("videoOutfitA2eToken");$("a2eToken").value="";
+  show($("a2eStatus"),"저장한 토큰을 지웠습니다.");
+});
+$("a2eCompose").addEventListener("click",function(){
+  var p=$("prompt").value.trim();
+  if(!p){alert("먼저 위 프롬프트에 바꿀 옷을 적어 주세요.");$("prompt").focus();return}
+  var outfit=p.replace(/로 바꿔줘$|으로 바꿔줘$|바꿔줘$/,"").trim();
+  $("a2ePrompt").value="character1 인물의 옷만 "+outfit+"(으)로 바꾸고, 얼굴·머리·손·몸의 움직임·배경·조명은 원래 영상 그대로 유지한다. 옷 외의 모든 것은 바꾸지 않는다.";
+});
+function a2eHeaders(){
+  return{"Authorization":"Bearer "+$("a2eToken").value.trim(),"Content-Type":"application/json"};
+}
+function a2eError(prefix,e){
+  show($("a2eStatus"),prefix+": "+(e&&e.message?e.message:String(e))+" (CORS 차단이면 브라우저에서 직접 호출이 막힌 것입니다)");
+}
+$("a2eStart").addEventListener("click",function(){
+  if(!$("a2eToken").value.trim()){alert("A2E API 토큰을 입력해 주세요.");return}
+  var refs=$("a2eRefs").value.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+  if(!refs.length){alert("참고 영상·이미지 URL을 한 개 이상 넣어 주세요.");return}
+  if(refs.length>5){alert("참고 URL은 최대 5개까지입니다.");return}
+  if(!$("a2ePrompt").value.trim())$("a2eCompose").click();
+  var media=refs.map(function(u){
+    var type=/youtube\.com|youtu\.be/.test(u)?"link":(/\.(mp4|mov|webm)(\?|$)/i.test(u)?"reference_video":"reference_image");
+    return{type:type,url:u};
+  });
+  var body={model:$("a2eModel").value,mode:"reference",
+    input:{prompt:$("a2ePrompt").value.trim(),media:media},
+    parameters:{resolution:$("a2eResolution").value,ratio:$("a2eAspect").value,
+      duration:Number($("a2eDuration").value),audio:true}};
+  $("a2eStart").disabled=true;
+  show($("a2eStatus"),"A2E에 변환 요청 중...");
+  fetch(A2E_BASE+"/v1/userWan30/start",{method:"POST",headers:a2eHeaders(),body:JSON.stringify(body)})
+  .then(function(r){return r.text().then(function(t){var j;try{j=JSON.parse(t)}catch(e){j={raw:t}}
+    if(!r.ok)throw new Error("HTTP "+r.status+" "+t);return j})})
+  .then(function(j){
+    var d=j.data||j;a2eTask=d._id||d.id||"";
+    $("a2eTaskId").textContent=a2eTask||JSON.stringify(j);
+    $("a2eCheck").disabled=!a2eTask;
+    show($("a2eStatus"),"요청 접수됨. 상태: "+(d.current_status||"처리 중")+" — 자동으로 상태를 확인합니다.");
+    if(a2eTimer)clearInterval(a2eTimer);
+    if(a2eTask)a2eTimer=setInterval(function(){$("a2eCheck").click()},15000);
+  })
+  .catch(function(e){a2eError("요청 실패",e)})
+  .finally(function(){$("a2eStart").disabled=false});
+});
+$("a2eCheck").addEventListener("click",function(){
+  if(!a2eTask)return;
+  fetch(A2E_BASE+"/v1/userWan30/"+encodeURIComponent(a2eTask),{headers:a2eHeaders()})
+  .then(function(r){return r.text().then(function(t){var j;try{j=JSON.parse(t)}catch(e){j={raw:t}}
+    if(!r.ok)throw new Error("HTTP "+r.status+" "+t);return j})})
+  .then(function(j){
+    var d=j.data||j;
+    var url=d.result_url||d.result_video_url||d.video_url||d.hd_video_url||"";
+    var st=d.current_status||d.status||"";
+    if(url){
+      if(a2eTimer){clearInterval(a2eTimer);a2eTimer=null}
+      show($("a2eStatus"),"완료. 결과 영상: "+url);
+      $("a2eResult").innerHTML='<video controls playsinline src="'+url.replace(/"/g,"&quot;")+'"></video>'+
+        '<p><a href="'+url.replace(/"/g,"&quot;")+'" target="_blank" rel="noopener">결과 영상 열기·다운로드</a></p>';
+    }else if(d.failed_message||d.failed_reason){
+      if(a2eTimer){clearInterval(a2eTimer);a2eTimer=null}
+      show($("a2eStatus"),"실패: "+(d.failed_message||d.failed_reason));
+    }else{
+      show($("a2eStatus"),"처리 중... 상태: "+(st||JSON.stringify(d).slice(0,200)));
+    }
+  })
+  .catch(function(e){a2eError("상태 조회 실패",e)});
+});
+})();
+</script>
+</body>
+</html>
