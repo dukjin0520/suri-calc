@@ -1,6 +1,6 @@
 // 샘플 모드: 계산기 맛보기 제한
 (function () {
-  var LIMIT = 5;
+  var LIMIT = 2;
   var KEY = "thunderpapa-sample-count";
   var banner = document.createElement("div");
   banner.textContent = "샘플 페이지입니다. 실제 업무용은 스토어 상품을 이용해 주세요.";
