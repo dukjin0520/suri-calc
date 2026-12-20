@@ -63,9 +63,9 @@ details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;backgr
 <div class="card">
 <h2>2. 프레임 캡처와 옷 영역 칠하기</h2>
 <div class="row">
-<button id="captureBtn" class="primary" type="button" disabled>현재 프레임 캡처</button>
-<button id="downloadCapture" type="button" disabled>캡처 이미지 다운로드</button>
-<button id="downloadMask" type="button" disabled>마스크 이미지 다운로드</button>
+<button id="captureBtn" class="primary" type="button">현재 프레임 캡처</button>
+<button id="downloadCapture" type="button">캡처 이미지 다운로드</button>
+<button id="downloadMask" type="button">마스크 이미지 다운로드</button>
 </div>
 <p class="muted">캡처한 화면에서 바꿀 옷 부분만 붉게 칠하세요. 얼굴·손·배경은 칠하지 않는 것이 좋습니다.</p>
 <div class="canvaswrap" id="canvasWrap">
@@ -181,14 +181,25 @@ details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;backgr
 "use strict";
 var $=function(id){return document.getElementById(id)};
 var video=$("video"),fileInput=$("videoFile"),seek=$("seek");
-var startSec=null,endSec=null,captured=false,mode="brush",drawing=false,last=null,undoStack=[];
+var startSec=null,endSec=null,captured=false,mode="brush",drawing=false,last=null,undoStack=[],sourceMode="none";
+var YOUTUBE_CAPTURE_MSG="유튜브 영상은 캡처가 막혀 있어요. 동영상 파일을 불러오면 캡처·마스킹을 쓸 수 있어요";
+function requireFileCapture(){
+  if(sourceMode==="youtube"){alert(YOUTUBE_CAPTURE_MSG);return false}
+  if(sourceMode!=="file"){alert("먼저 동영상 파일을 불러와 주세요. 유튜브 영상은 캡처가 막혀 있어요.");return false}
+  return true;
+}
+function requireCaptured(){
+  if(!requireFileCapture())return false;
+  if(!captured){alert("먼저 '현재 프레임 캡처'를 눌러 주세요.");return false}
+  return true;
+}
 function fmt(s){if(!isFinite(s)||s==null)return"미지정";var m=Math.floor(s/60),sec=s-m*60;return String(m).padStart(2,"0")+":"+(sec<10?"0":"")+sec.toFixed(1)}
 function show(el,msg){el.textContent=msg;el.classList.add("show")}
-function setVideoEnabled(on){["playBtn","backBtn","forwardBtn","seek","setStart","setEnd","captureBtn"].forEach(function(id){$(id).disabled=!on})}
+function setVideoEnabled(on){["playBtn","backBtn","forwardBtn","seek","setStart","setEnd"].forEach(function(id){$(id).disabled=!on})}
 fileInput.addEventListener("change",function(){
   var f=fileInput.files[0];if(!f)return;
   if(video.dataset.url)URL.revokeObjectURL(video.dataset.url);
-  var url=URL.createObjectURL(f);video.dataset.url=url;video.src=url;
+  var url=URL.createObjectURL(f);video.dataset.url=url;video.src=url;sourceMode="file";
   $("fileName").textContent=f.name;video.style.display="block";$("ytBox").style.display="none";$("playerEmpty").style.display="none";
   startSec=null;endSec=null;$("startLabel").textContent="미지정";$("endLabel").textContent="미지정";
 });
@@ -221,7 +232,7 @@ $("youtubeUrl").addEventListener("change",function(){$("loadYoutube").click()});
 $("loadYoutube").addEventListener("click",function(){
   var id=youtubeId($("youtubeUrl").value.trim());
   if(!id){alert("유튜브 링크 형식을 확인해 주세요.");return}
-  video.pause();video.style.display="none";$("playerEmpty").style.display="none";
+  sourceMode="youtube";video.pause();video.style.display="none";$("playerEmpty").style.display="none";
   var box=$("ytBox");box.style.display="block";
   box.innerHTML='<iframe title="유튜브 미리보기" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&playsinline=1&rel=0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
   setVideoEnabled(false);
@@ -231,19 +242,28 @@ $("loadYoutube").addEventListener("click",function(){
 
 var frame=$("frameCanvas"),mask=$("maskCanvas"),fctx=frame.getContext("2d"),mctx=mask.getContext("2d");
 $("captureBtn").addEventListener("click",function(){
-  if(!video.videoWidth){alert("영상이 아직 준비되지 않았습니다.");return}
-  var maxW=1280,scale=Math.min(1,maxW/video.videoWidth);
-  frame.width=mask.width=Math.round(video.videoWidth*scale);
-  frame.height=mask.height=Math.round(video.videoHeight*scale);
-  fctx.drawImage(video,0,0,frame.width,frame.height);
-  mctx.clearRect(0,0,mask.width,mask.height);undoStack=[];captured=true;
-  frame.style.display="block";mask.style.display="block";$("canvasEmpty").style.display="none";
-  $("downloadCapture").disabled=false;$("downloadMask").disabled=false;
-  var img=document.createElement("img");img.src=frame.toDataURL("image/png");img.alt="변환 전 캡처";
-  var before=$("beforeBox");before.replaceWith(img);img.id="beforeBox";
+  if(!requireFileCapture())return;
+  if(!video.videoWidth||video.readyState<2){alert("영상이 아직 준비되지 않았습니다. 재생을 한 번 누른 뒤 다시 캡처해 주세요.");return}
+  try{
+    var maxW=1280,scale=Math.min(1,maxW/video.videoWidth);
+    frame.width=mask.width=Math.max(2,Math.round(video.videoWidth*scale));
+    frame.height=mask.height=Math.max(2,Math.round(video.videoHeight*scale));
+    fctx.drawImage(video,0,0,frame.width,frame.height);
+    mctx.clearRect(0,0,mask.width,mask.height);undoStack=[];captured=true;
+    frame.style.display="block";mask.style.display="block";$("canvasEmpty").style.display="none";$("canvasWrap").style.minHeight="0";
+    var before=$("beforeBox");
+    if(before.tagName!=="IMG"){
+      var img=document.createElement("img");img.alt="변환 전 캡처";img.id="beforeBox";
+      before.replaceWith(img);before=img;
+    }
+    before.src=frame.toDataURL("image/png");
+  }catch(e){
+    captured=false;
+    alert("프레임 캡처에 실패했습니다: "+(e&&e.message?e.message:String(e)));
+  }
 });
 function download(dataUrl,name){var a=document.createElement("a");a.href=dataUrl;a.download=name;document.body.appendChild(a);a.click();a.remove()}
-$("downloadCapture").addEventListener("click",function(){if(captured)download(frame.toDataURL("image/png"),"capture.png")});
+$("downloadCapture").addEventListener("click",function(){if(requireCaptured())download(frame.toDataURL("image/png"),"capture.png")});
 function maskExportCanvas(){
   var c=document.createElement("canvas");c.width=mask.width;c.height=mask.height;var x=c.getContext("2d");
   x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);
@@ -251,16 +271,17 @@ function maskExportCanvas(){
   for(var i=0;i<src.data.length;i+=4){var on=src.data[i+3]>10?255:0;out.data[i]=on;out.data[i+1]=on;out.data[i+2]=on;out.data[i+3]=255}
   x.putImageData(out,0,0);return c;
 }
-$("downloadMask").addEventListener("click",function(){if(captured)download(maskExportCanvas().toDataURL("image/png"),"mask.png")});
+$("downloadMask").addEventListener("click",function(){if(requireCaptured())download(maskExportCanvas().toDataURL("image/png"),"mask.png")});
 
 function setMode(next){mode=next;$("brushBtn").className=mode==="brush"?"primary":"";$("eraseBtn").className=mode==="erase"?"primary":""}
-$("brushBtn").addEventListener("click",function(){setMode("brush")});
-$("eraseBtn").addEventListener("click",function(){setMode("erase")});
+$("brushBtn").addEventListener("click",function(){if(requireCaptured())setMode("brush")});
+$("eraseBtn").addEventListener("click",function(){if(requireCaptured())setMode("erase")});
 $("brushSize").addEventListener("input",function(){$("brushSizeLabel").textContent=$("brushSize").value});
-$("clearMask").addEventListener("click",function(){if(!captured)return;pushUndo();mctx.clearRect(0,0,mask.width,mask.height)});
+$("clearMask").addEventListener("click",function(){if(!requireCaptured())return;pushUndo();mctx.clearRect(0,0,mask.width,mask.height)});
 function pushUndo(){if(!captured)return;undoStack.push(mask.toDataURL());if(undoStack.length>20)undoStack.shift()}
 $("undoBtn").addEventListener("click",function(){
-  var prev=undoStack.pop();if(!prev)return;var img=new Image();
+  if(!requireCaptured())return;
+  var prev=undoStack.pop();if(!prev){alert("되돌릴 마스크 작업이 없습니다.");return}var img=new Image();
   img.onload=function(){mctx.clearRect(0,0,mask.width,mask.height);mctx.drawImage(img,0,0)};img.src=prev;
 });
 function pos(e){var r=mask.getBoundingClientRect();return{x:(e.clientX-r.left)*mask.width/r.width,y:(e.clientY-r.top)*mask.height/r.height}}
@@ -271,7 +292,8 @@ function stroke(a,b){
   else{mctx.globalCompositeOperation="source-over";mctx.strokeStyle="rgba(255,45,85,0.55)"}
   mctx.beginPath();mctx.moveTo(a.x,a.y);mctx.lineTo(b.x,b.y);mctx.stroke();mctx.restore();
 }
-mask.addEventListener("pointerdown",function(e){if(!captured)return;pushUndo();drawing=true;last=pos(e);mask.setPointerCapture(e.pointerId);stroke(last,last)});
+$("canvasWrap").addEventListener("pointerdown",function(){if(!captured)requireCaptured()});
+mask.addEventListener("pointerdown",function(e){if(!captured)return;e.preventDefault();pushUndo();drawing=true;last=pos(e);try{mask.setPointerCapture(e.pointerId)}catch(err){}stroke(last,last)});
 mask.addEventListener("pointermove",function(e){if(!drawing)return;var p=pos(e);stroke(last,p);last=p});
 ["pointerup","pointercancel"].forEach(function(ev){mask.addEventListener(ev,function(){drawing=false;last=null})});
 
