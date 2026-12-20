@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>벽지 소요량 계산기 | 생활수리·시설관리 실무 계산기</title>
+<meta name="description" content="방 둘레와 천장 높이, 벽지 규격으로 필요한 벽지 롤 수를 계산하는 무료 계산기입니다." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="index.html"><span class="brand-text"><strong>생활수리·시설관리</strong><span>실무 계산기 모음</span></span></a>
+<nav class="primary-nav" aria-label="주요 메뉴"><ul class="nav-list"><li><a href="index.html">메인으로</a></li><li><a href="index.html#calculators">계산기 목록</a></li></ul></nav>
+</div></header>
+<main><div class="container calculators-wrap">
+<article class="calc-section">
+<div class="calc-head"><span class="calc-badge">08</span><div>
+<h2>벽지 소요량 계산기</h2>
+<p class="calc-subtitle">방 둘레·높이와 벽지 규격으로 필요한 롤 수를 계산합니다.</p>
+</div></div>
+<div class="calc-body">
+<form class="calc-form" id="form" novalidate>
+<div class="field-grid">
+<div class="field"><label for="perimeter">방 둘레 합계</label><div class="input-unit"><input id="perimeter" type="number" inputmode="decimal" min="0" step="0.1" value="14" /><span class="unit">m</span></div><p class="field-hint">네 벽 길이 합계 (예: 가로 4m·세로 3m 방 = 14m)</p></div>
+<div class="field"><label for="height">천장 높이</label><div class="input-unit"><input id="height" type="number" inputmode="decimal" min="0" step="0.05" value="2.3" /><span class="unit">m</span></div><p class="field-hint">일반 아파트 약 2.3m</p></div>
+<div class="field"><label for="rollwidth">벽지 폭</label><div class="input-unit"><input id="rollwidth" type="number" inputmode="decimal" min="0" step="0.01" value="1.06" /><span class="unit">m</span></div><p class="field-hint">실크벽지 1.06m, 합지 0.93m가 흔합니다</p></div>
+<div class="field"><label for="rolllength">벽지 롤 길이</label><div class="input-unit"><input id="rolllength" type="number" inputmode="decimal" min="0" step="0.5" value="15.6" /><span class="unit">m</span></div><p class="field-hint">실크벽지 한 롤 약 15.6m</p></div>
+<div class="field"><label for="waste">여유율</label><div class="input-unit"><input id="waste" type="number" inputmode="decimal" min="0" max="50" step="1" value="10" /><span class="unit">%</span></div><p class="field-hint">무늬 맞춤이 있으면 15~20% 권장</p></div>
+<div class="field"><label for="deduct">문·창문 제외 면적</label><div class="input-unit"><input id="deduct" type="number" inputmode="decimal" min="0" step="0.5" value="3" /><span class="unit">㎡</span></div><p class="field-hint">문 1개 약 1.7㎡, 큰 창 약 2~4㎡</p></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">계산하기</button><button type="reset" class="btn btn-ghost">초기화</button></div>
+<p class="form-error" id="error" role="alert" hidden></p>
+</form>
+<div class="result-panel" aria-live="polite">
+<div class="result-head"><span>계산 결과</span></div>
+<div class="result-main-grid">
+<div class="result-metric primary"><span class="metric-label">필요한 벽지</span><strong class="metric-value" id="out-rolls">-</strong></div>
+<div class="result-metric accent"><span class="metric-label">벽 면적 (제외 후)</span><strong class="metric-value" id="out-area">-</strong></div>
+</div>
+<dl class="result-breakdown">
+<div><dt>한 롤 면적</dt><dd id="out-roll-area">-</dd></div>
+<div><dt>여유 포함 필요 면적</dt><dd id="out-need">-</dd></div>
+</dl>
+<p class="result-note">재단 방식과 무늬 반복 간격에 따라 실제 소요량이 달라질 수 있습니다.</p>
+</div>
+</div>
+<div class="info-grid">
+<div class="info-box"><h3>사용법</h3><ol><li>줄자로 네 벽 길이를 재어 합산한 둘레를 입력합니다.</li><li>천장 높이와 구매할 벽지의 폭·롤 길이를 입력합니다.</li><li>문·창문 면적을 빼고 여유율을 더해 롤 수를 확인합니다.</li></ol></div>
+<div class="info-box"><h3>계산 근거</h3><div class="formula-box"><code>벽 면적 = 둘레 × 높이 − 문·창문 면적</code><code>필요 롤 = 벽 면적 × (1+여유율) ÷ (폭 × 롤 길이)</code></div><p>롤 수는 소수점 이하를 올림해 정수 롤로 표시합니다.</p></div>
+</div>
+<div class="caution-box"><h3>주의사항</h3><ul><li>무늬가 있는 벽지는 패턴 맞춤 때문에 소모가 크게 늘 수 있습니다.</li><li>같은 제품이라도 생산 로트가 다르면 색상 차이가 날 수 있어 한 번에 구매하세요.</li><li>천장까지 도배하면 천장 면적을 별도로 더해야 합니다.</li></ul></div>
+<div class="faq-block"><h3>자주 묻는 질문 (FAQ)</h3>
+<details><summary>실크벽지와 합지 규격 차이는 무엇인가요?</summary><p>실크벽지는 폭 1.06m·길이 15.6m 롤이 흔하고, 합지는 폭 0.93m 제품이 많습니다. 구매 제품 표기를 확인하세요.</p></details>
+<details><summary>여유분은 왜 필요한가요?</summary><p>재단 오차, 모서리 맞춤, 시공 중 손상, 추후 부분 보수용으로 필요합니다.</p></details>
+<details><summary>풀과 부자재도 같이 사야 하나요?</summary><p>네. 도배 풀, 초배지, 정배지용 부자재는 벽지 양과 별도로 준비해야 합니다.</p></details>
+</div>
+<p><a href="index.html">← 메인 계산기 목록으로 돌아가기</a></p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="container footer-inner"><div><strong>생활수리·시설관리 실무 계산기 모음</strong><p>모든 계산은 브라우저에서 즉시 처리되며 입력값은 서버로 전송되지 않습니다.</p></div><div class="footer-links"><a href="index.html">메인으로</a></div></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function calc(){
+  const per=parseFloat($('perimeter').value),h=parseFloat($('height').value),
+        rw=parseFloat($('rollwidth').value),rl=parseFloat($('rolllength').value),
+        waste=parseFloat($('waste').value),ded=parseFloat($('deduct').value);
+  const err=$('error');
+  if([per,h,rw,rl,waste,ded].some(v=>isNaN(v)||v<0)||rw===0||rl===0){
+    err.textContent='0보다 큰 숫자를 입력하세요.';err.hidden=false;return;}
+  const area=Math.max(0,per*h-ded);
+  if(area<=0){err.textContent='제외 면적이 벽 면적보다 큽니다.';err.hidden=false;return;}
+  err.hidden=true;
+  const rollArea=rw*rl, need=area*(1+waste/100), rolls=Math.ceil(need/rollArea);
+  $('out-rolls').textContent=rolls+' 롤';
+  $('out-area').textContent=fmt(area)+' ㎡';
+  $('out-roll-area').textContent=fmt(rollArea)+' ㎡/롤';
+  $('out-need').textContent=fmt(need)+' ㎡';
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();calc();});
+$('form').addEventListener('input',calc);
+$('form').addEventListener('reset',()=>setTimeout(calc,0));
+calc();
+</script>
+</body>
+</html>

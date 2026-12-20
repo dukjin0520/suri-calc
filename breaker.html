@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>차단기 용량 참고 계산기 | 생활수리·시설관리 실무 계산기</title>
+<meta name="description" content="부하 소비전력 합계와 전압으로 전류와 차단기 참고 용량을 계산하는 무료 참고용 계산기입니다." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="index.html"><span class="brand-text"><strong>생활수리·시설관리</strong><span>실무 계산기 모음</span></span></a>
+<nav class="primary-nav" aria-label="주요 메뉴"><ul class="nav-list"><li><a href="index.html">메인으로</a></li><li><a href="index.html#calculators">계산기 목록</a></li></ul></nav>
+</div></header>
+<main><div class="container calculators-wrap">
+<article class="calc-section">
+<div class="calc-head"><span class="calc-badge">11</span><div>
+<h2>차단기 용량 참고 계산기</h2>
+<p class="calc-subtitle">부하 W 합계로 전류와 차단기 참고 용량을 계산합니다.</p>
+</div></div>
+<div class="calc-body">
+<form class="calc-form" id="form" novalidate>
+<div class="field-grid">
+<div class="field"><label for="power">부하 소비전력 합계</label><div class="input-unit"><input id="power" type="number" inputmode="decimal" min="0" step="100" value="3000" /><span class="unit">W</span></div><p class="field-hint">동시에 쓰는 기기 합계</p></div>
+<div class="field"><label for="voltage">전압</label><div class="input-unit"><input id="voltage" type="number" inputmode="decimal" min="0" step="1" value="220" /><span class="unit">V</span></div><p class="field-hint">단상 220V 기준</p></div>
+<div class="field"><label for="pf">역률</label><div class="input-unit"><input id="pf" type="number" inputmode="decimal" min="0.1" max="1" step="0.05" value="0.9" /><span class="unit"></span></div><p class="field-hint">전열기 1.0, 모터 부하 약 0.8~0.9</p></div>
+<div class="field"><label for="margin">여유율</label><div class="input-unit"><input id="margin" type="number" inputmode="decimal" min="0" max="100" step="5" value="25" /><span class="unit">%</span></div><p class="field-hint">연속 부하는 25% 여유 권장</p></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">계산하기</button><button type="reset" class="btn btn-ghost">초기화</button></div>
+<p class="form-error" id="error" role="alert" hidden></p>
+</form>
+<div class="result-panel" aria-live="polite">
+<div class="result-head"><span>계산 결과</span></div>
+<div class="result-main-grid">
+<div class="result-metric primary"><span class="metric-label">부하 전류</span><strong class="metric-value" id="out-current">-</strong></div>
+<div class="result-metric accent"><span class="metric-label">차단기 참고 용량</span><strong class="metric-value" id="out-breaker">-</strong></div>
+</div>
+<dl class="result-breakdown">
+<div><dt>여유 포함 설계 전류</dt><dd id="out-design">-</dd></div>
+<div><dt>표준 용량 단계</dt><dd>10 · 15 · 20 · 30 · 40 · 50 · 60 · 75 · 100A</dd></div>
+</dl>
+<p class="result-note">전선 허용전류보다 큰 차단기를 쓰면 전선 보호가 되지 않습니다. 반드시 함께 검토하세요.</p>
+</div>
+</div>
+<div class="info-grid">
+<div class="info-box"><h3>사용법</h3><ol><li>한 회로에서 동시에 사용하는 기기의 소비전력을 합산합니다.</li><li>전압과 역률, 여유율을 입력합니다.</li><li>설계 전류보다 크거나 같은 가장 가까운 표준 차단기 용량을 확인합니다.</li></ol></div>
+<div class="info-box"><h3>계산 근거</h3><div class="formula-box"><code>전류(A) = 소비전력(W) ÷ (전압(V) × 역률)</code><code>설계 전류 = 전류 × (1 + 여유율)</code></div><p>표준 용량 중 설계 전류 이상인 가장 작은 값을 참고 용량으로 제시합니다.</p></div>
+</div>
+<div class="caution-box"><h3>주의사항</h3><ul><li>차단기 선정과 교체는 전기공사 자격을 갖춘 전문가가 해야 합니다. 이 계산기는 참고용입니다.</li><li>차단기 용량은 전선 굵기의 허용전류 이하로 선정해야 전선이 보호됩니다.</li><li>누전차단기와 배선용차단기는 역할이 다릅니다. 용도에 맞는 종류를 확인하세요.</li><li>모터 기동 전류가 큰 설비는 별도 검토가 필요합니다.</li></ul></div>
+<div class="faq-block"><h3>자주 묻는 질문 (FAQ)</h3>
+<details><summary>차단기가 자꾸 떨어지면 용량을 키우면 되나요?</summary><p>안 됩니다. 전선이 견디지 못해 화재 위험이 생깁니다. 부하를 나누거나 전선부터 교체해야 하며 전문가 점검이 필요합니다.</p></details>
+<details><summary>역률은 왜 넣나요?</summary><p>모터처럼 역률이 낮은 부하는 같은 W라도 전류가 더 흐릅니다. 실제 전류를 어림하기 위한 보정값입니다.</p></details>
+<details><summary>가정용 콘센트 회로는 보통 몇 A인가요?</summary><p>일반적으로 20A 이하 회로가 흔합니다. 실제 설치 상태는 분전반 표시를 확인하세요.</p></details>
+</div>
+<p><a href="index.html">← 메인 계산기 목록으로 돌아가기</a></p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="container footer-inner"><div><strong>생활수리·시설관리 실무 계산기 모음</strong><p>모든 계산은 브라우저에서 즉시 처리되며 입력값은 서버로 전송되지 않습니다.</p></div><div class="footer-links"><a href="index.html">메인으로</a></div></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function calc(){
+  const p=parseFloat($('power').value),v=parseFloat($('voltage').value),
+        pf=parseFloat($('pf').value),margin=parseFloat($('margin').value);
+  const err=$('error');
+  if([p,v,pf,margin].some(x=>isNaN(x)||x<0)||v===0||pf===0||pf>1){
+    err.textContent='입력값을 확인하세요. 역률은 0보다 크고 1 이하여야 합니다.';err.hidden=false;return;}
+  err.hidden=true;
+  const current=p/(v*pf);
+  const design=current*(1+margin/100);
+  const sizes=[10,15,20,30,40,50,60,75,100,125,150,200];
+  const pick=sizes.find(s=>s>=design);
+  $('out-current').textContent=fmt(current)+' A';
+  $('out-design').textContent=fmt(design)+' A';
+  $('out-breaker').textContent= pick ? pick+' A' : '200A 초과 — 전문가 설계 필요';
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();calc();});
+$('form').addEventListener('input',calc);
+$('form').addEventListener('reset',()=>setTimeout(calc,0));
+calc();
+</script>
+</body>
+</html>

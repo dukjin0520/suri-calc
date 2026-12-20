@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dukjin0520.github.io/suri-calc/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://dukjin0520.github.io/suri-calc/pyeong.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dukjin0520.github.io/suri-calc/wallpaper.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dukjin0520.github.io/suri-calc/concrete.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dukjin0520.github.io/suri-calc/voltage-drop.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dukjin0520.github.io/suri-calc/breaker.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dukjin0520.github.io/suri-calc/unit.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

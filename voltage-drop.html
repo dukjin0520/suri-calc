@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>전압강하 계산기 | 생활수리·시설관리 실무 계산기</title>
+<meta name="description" content="전압, 전류, 거리, 전선 굵기로 전압강하와 전압강하율을 계산하는 무료 참고용 계산기입니다." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="index.html"><span class="brand-text"><strong>생활수리·시설관리</strong><span>실무 계산기 모음</span></span></a>
+<nav class="primary-nav" aria-label="주요 메뉴"><ul class="nav-list"><li><a href="index.html">메인으로</a></li><li><a href="index.html#calculators">계산기 목록</a></li></ul></nav>
+</div></header>
+<main><div class="container calculators-wrap">
+<article class="calc-section">
+<div class="calc-head"><span class="calc-badge">10</span><div>
+<h2>전압강하 계산기</h2>
+<p class="calc-subtitle">전압·전류·거리·전선 굵기로 전압강하율을 참고 계산합니다.</p>
+</div></div>
+<div class="calc-body">
+<form class="calc-form" id="form" novalidate>
+<div class="field-grid">
+<div class="field"><label for="voltage">공급 전압</label><div class="input-unit"><input id="voltage" type="number" inputmode="decimal" min="0" step="1" value="220" /><span class="unit">V</span></div><p class="field-hint">단상 220V, 삼상 380V</p></div>
+<div class="field"><label for="current">부하 전류</label><div class="input-unit"><input id="current" type="number" inputmode="decimal" min="0" step="0.5" value="15" /><span class="unit">A</span></div></div>
+<div class="field"><label for="distance">편도 거리</label><div class="input-unit"><input id="distance" type="number" inputmode="decimal" min="0" step="1" value="30" /><span class="unit">m</span></div><p class="field-hint">전원부터 부하까지 한쪽 거리</p></div>
+<div class="field"><label for="area">전선 굵기 (구리)</label><div class="input-unit"><input id="area" type="number" inputmode="decimal" min="0" step="0.5" value="2.5" /><span class="unit">mm²</span></div><p class="field-hint">예: 1.5, 2.5, 4, 6, 10</p></div>
+<div class="field"><label for="phase">배선 방식</label><select id="phase"><option value="single">단상 2선식</option><option value="three">삼상 3선식</option></select></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">계산하기</button><button type="reset" class="btn btn-ghost">초기화</button></div>
+<p class="form-error" id="error" role="alert" hidden></p>
+</form>
+<div class="result-panel" aria-live="polite">
+<div class="result-head"><span>계산 결과</span></div>
+<div class="result-main-grid">
+<div class="result-metric primary"><span class="metric-label">전압강하</span><strong class="metric-value" id="out-drop">-</strong></div>
+<div class="result-metric accent"><span class="metric-label">전압강하율</span><strong class="metric-value" id="out-rate">-</strong></div>
+</div>
+<dl class="result-breakdown">
+<div><dt>부하단 전압</dt><dd id="out-load">-</dd></div>
+<div><dt>판정 참고</dt><dd id="out-judge">-</dd></div>
+</dl>
+<p class="result-note">구리 도체 저항률 기준 어림값이며 온도·접속 저항은 포함되지 않습니다.</p>
+</div>
+</div>
+<div class="info-grid">
+<div class="info-box"><h3>사용법</h3><ol><li>공급 전압과 부하 전류를 입력합니다.</li><li>전원에서 부하까지 편도 거리와 전선 굵기를 입력합니다.</li><li>전압강하율이 3%를 넘으면 더 굵은 전선을 검토하세요.</li></ol></div>
+<div class="info-box"><h3>계산 근거</h3><div class="formula-box"><code>단상 전압강하 = 2 × 전류 × 거리 × 저항률 ÷ 단면적</code><code>삼상 전압강하 = √3 × 전류 × 거리 × 저항률 ÷ 단면적</code></div><p>구리 저항률은 약 0.0175 Ω·mm²/m를 사용했습니다.</p></div>
+</div>
+<div class="caution-box"><h3>주의사항</h3><ul><li>전기 배선 설계와 시공은 전기공사 자격을 갖춘 전문가가 해야 합니다. 이 계산기는 참고용입니다.</li><li>전선 허용전류, 차단기 용량, 접지, 배선 방식에 따른 방열 조건을 함께 검토해야 합니다.</li><li>전압강하가 크면 기기 성능 저하와 발열의 원인이 됩니다.</li></ul></div>
+<div class="faq-block"><h3>자주 묻는 질문 (FAQ)</h3>
+<details><summary>전압강하율은 몇 % 이내가 적당한가요?</summary><p>일반적으로 간선과 분기 회로를 합해 3% 이내를 목표로 설계하는 경우가 많습니다. 용도와 규정에 따라 기준이 다릅니다.</p></details>
+<details><summary>거리가 길어지면 어떻게 하나요?</summary><p>전선을 굵게 하거나 부하를 나누는 방법이 있습니다. 굵기를 키우면 저항이 줄어 전압강하가 감소합니다.</p></details>
+<details><summary>알루미늄 전선도 같은가요?</summary><p>아닙니다. 알루미늄은 구리보다 저항률이 약 1.6배 커서 같은 굵기에서 전압강하가 더 큽니다.</p></details>
+</div>
+<p><a href="index.html">← 메인 계산기 목록으로 돌아가기</a></p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="container footer-inner"><div><strong>생활수리·시설관리 실무 계산기 모음</strong><p>모든 계산은 브라우저에서 즉시 처리되며 입력값은 서버로 전송되지 않습니다.</p></div><div class="footer-links"><a href="index.html">메인으로</a></div></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function calc(){
+  const v=parseFloat($('voltage').value),i=parseFloat($('current').value),
+        d=parseFloat($('distance').value),a=parseFloat($('area').value),
+        phase=$('phase').value;
+  const err=$('error');
+  if([v,i,d,a].some(x=>isNaN(x)||x<0)||v===0||a===0){
+    err.textContent='0보다 큰 숫자를 입력하세요.';err.hidden=false;return;}
+  err.hidden=true;
+  const rho=0.0175;
+  const factor = phase==='three' ? Math.sqrt(3) : 2;
+  const drop=factor*i*d*rho/a;
+  const rate=drop/v*100;
+  $('out-drop').textContent=fmt(drop)+' V';
+  $('out-rate').textContent=fmt(rate)+' %';
+  $('out-load').textContent=fmt(v-drop)+' V';
+  $('out-judge').textContent= rate<=3 ? '3% 이내 (일반적 목표 범위)' : '3% 초과 — 더 굵은 전선 검토';
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();calc();});
+$('form').addEventListener('input',calc);
+$('form').addEventListener('reset',()=>setTimeout(calc,0));
+calc();
+</script>
+</body>
+</html>

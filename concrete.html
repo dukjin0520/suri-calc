@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>콘크리트·모르타르 양 계산기 | 생활수리·시설관리 실무 계산기</title>
+<meta name="description" content="가로·세로·두께로 콘크리트와 모르타르 부피(㎥)와 시멘트 포대 수를 추정하는 무료 계산기입니다." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="index.html"><span class="brand-text"><strong>생활수리·시설관리</strong><span>실무 계산기 모음</span></span></a>
+<nav class="primary-nav" aria-label="주요 메뉴"><ul class="nav-list"><li><a href="index.html">메인으로</a></li><li><a href="index.html#calculators">계산기 목록</a></li></ul></nav>
+</div></header>
+<main><div class="container calculators-wrap">
+<article class="calc-section">
+<div class="calc-head"><span class="calc-badge">09</span><div>
+<h2>콘크리트·모르타르 양 계산기</h2>
+<p class="calc-subtitle">가로·세로·두께로 부피와 시멘트 포대 수를 추정합니다.</p>
+</div></div>
+<div class="calc-body">
+<form class="calc-form" id="form" novalidate>
+<div class="field-grid">
+<div class="field"><label for="length">가로 길이</label><div class="input-unit"><input id="length" type="number" inputmode="decimal" min="0" step="0.1" value="3" /><span class="unit">m</span></div></div>
+<div class="field"><label for="width">세로 길이</label><div class="input-unit"><input id="width" type="number" inputmode="decimal" min="0" step="0.1" value="2" /><span class="unit">m</span></div></div>
+<div class="field"><label for="thick">두께</label><div class="input-unit"><input id="thick" type="number" inputmode="decimal" min="0" step="1" value="10" /><span class="unit">cm</span></div><p class="field-hint">마당 바닥 보통 10~15cm</p></div>
+<div class="field"><label for="type">종류</label><select id="type"><option value="concrete">콘크리트 (시멘트:모래:자갈)</option><option value="mortar">모르타르 (시멘트:모래)</option></select><p class="field-hint">포대 수 추정 기준이 달라집니다</p></div>
+<div class="field"><label for="waste">여유율</label><div class="input-unit"><input id="waste" type="number" inputmode="decimal" min="0" max="50" step="1" value="10" /><span class="unit">%</span></div><p class="field-hint">손실·다짐 고려 5~10% 권장</p></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">계산하기</button><button type="reset" class="btn btn-ghost">초기화</button></div>
+<p class="form-error" id="error" role="alert" hidden></p>
+</form>
+<div class="result-panel" aria-live="polite">
+<div class="result-head"><span>계산 결과</span></div>
+<div class="result-main-grid">
+<div class="result-metric primary"><span class="metric-label">필요 부피 (여유 포함)</span><strong class="metric-value" id="out-vol">-</strong></div>
+<div class="result-metric accent"><span class="metric-label">시멘트 추정</span><strong class="metric-value" id="out-cement">-</strong></div>
+</div>
+<dl class="result-breakdown">
+<div><dt>순수 부피</dt><dd id="out-net">-</dd></div>
+<div><dt>모래 추정</dt><dd id="out-sand">-</dd></div>
+<div><dt>자갈 추정</dt><dd id="out-gravel">-</dd></div>
+</dl>
+<p class="result-note">배합비와 재료 상태에 따라 실제 소요량은 달라지는 어림값입니다.</p>
+</div>
+</div>
+<div class="info-grid">
+<div class="info-box"><h3>사용법</h3><ol><li>타설할 부분의 가로·세로 길이와 두께를 입력합니다.</li><li>콘크리트와 모르타르 중 종류를 고릅니다.</li><li>부피와 시멘트 포대 수 추정치를 확인합니다.</li></ol></div>
+<div class="info-box"><h3>계산 근거</h3><div class="formula-box"><code>부피(㎥) = 가로 × 세로 × 두께(m)</code><code>콘크리트 1㎥ ≈ 시멘트 7포대(40kg) 안팎</code><code>모르타르 1㎥ ≈ 시멘트 12포대 안팎</code></div><p>일반적인 현장 배합(콘크리트 약 1:2:4, 모르타르 약 1:3 부피비) 기준 어림값입니다.</p></div>
+</div>
+<div class="caution-box"><h3>주의사항</h3><ul><li>구조물·기초 등 강도가 중요한 부분은 설계 배합과 전문가 검토가 필요합니다.</li><li>물 비율이 많으면 강도가 떨어지므로 배합 지침을 따르세요.</li><li>레미콘 주문은 보통 0.5㎥ 단위이며 최소 주문량이 있을 수 있습니다.</li></ul></div>
+<div class="faq-block"><h3>자주 묻는 질문 (FAQ)</h3>
+<details><summary>콘크리트 1㎥에 시멘트는 몇 포대인가요?</summary><p>배합에 따라 다르지만 일반 현장 배합에서는 40kg 기준 약 6~8포대 수준으로 어림합니다.</p></details>
+<details><summary>모르타르와 콘크리트 차이는 무엇인가요?</summary><p>모르타르는 시멘트와 모래만 섞은 것으로 미장·줄눈·벽돌 쌓기에 쓰고, 콘크리트는 자갈까지 넣어 바닥·구조물에 씁니다.</p></details>
+<details><summary>여유율은 왜 넣나요?</summary><p>운반·타설 중 손실과 바닥 요철로 인한 추가 물량을 감안하기 위해서입니다.</p></details>
+</div>
+<p><a href="index.html">← 메인 계산기 목록으로 돌아가기</a></p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="container footer-inner"><div><strong>생활수리·시설관리 실무 계산기 모음</strong><p>모든 계산은 브라우저에서 즉시 처리되며 입력값은 서버로 전송되지 않습니다.</p></div><div class="footer-links"><a href="index.html">메인으로</a></div></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function calc(){
+  const l=parseFloat($('length').value),w=parseFloat($('width').value),
+        t=parseFloat($('thick').value),waste=parseFloat($('waste').value),
+        type=$('type').value;
+  const err=$('error');
+  if([l,w,t,waste].some(v=>isNaN(v)||v<0)||l===0||w===0||t===0){
+    err.textContent='0보다 큰 숫자를 입력하세요.';err.hidden=false;return;}
+  err.hidden=true;
+  const net=l*w*(t/100), vol=net*(1+waste/100);
+  const bagsPerM3 = type==='mortar'?12:7;
+  const bags=Math.ceil(vol*bagsPerM3);
+  const sand = type==='mortar'? vol*0.75 : vol*0.45;
+  const gravel = type==='mortar'? 0 : vol*0.9;
+  $('out-vol').textContent=fmt(vol,3)+' ㎥';
+  $('out-cement').textContent='약 '+bags+' 포대 (40kg)';
+  $('out-net').textContent=fmt(net,3)+' ㎥';
+  $('out-sand').textContent='약 '+fmt(sand)+' ㎥';
+  $('out-gravel').textContent= type==='mortar' ? '사용 안 함' : '약 '+fmt(gravel)+' ㎥';
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();calc();});
+$('form').addEventListener('input',calc);
+$('form').addEventListener('reset',()=>setTimeout(calc,0));
+calc();
+</script>
+</body>
+</html>

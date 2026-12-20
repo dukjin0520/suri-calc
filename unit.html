@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>단위 변환기 | 생활수리·시설관리 실무 계산기</title>
+<meta name="description" content="길이, 무게, 압력, 온도 단위를 서로 변환하는 무료 단위 변환기입니다. 인치·피트·파운드·psi·화씨 변환 지원." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="index.html"><span class="brand-text"><strong>생활수리·시설관리</strong><span>실무 계산기 모음</span></span></a>
+<nav class="primary-nav" aria-label="주요 메뉴"><ul class="nav-list"><li><a href="index.html">메인으로</a></li><li><a href="index.html#calculators">계산기 목록</a></li></ul></nav>
+</div></header>
+<main><div class="container calculators-wrap">
+<article class="calc-section">
+<div class="calc-head"><span class="calc-badge">12</span><div>
+<h2>단위 변환기</h2>
+<p class="calc-subtitle">길이·무게·압력·온도 단위를 변환합니다.</p>
+</div></div>
+<div class="calc-body">
+<form class="calc-form" id="form" novalidate>
+<div class="field-grid">
+<div class="field"><label for="category">종류</label><select id="category">
+<option value="length">길이</option>
+<option value="weight">무게</option>
+<option value="pressure">압력</option>
+<option value="temp">온도</option>
+</select></div>
+<div class="field"><label for="value">값</label><div class="input-unit"><input id="value" type="number" inputmode="decimal" step="any" value="1" /><span class="unit" id="from-unit-label"></span></div></div>
+<div class="field"><label for="from">변환 전 단위</label><select id="from"></select></div>
+<div class="field"><label for="to">변환 후 단위</label><select id="to"></select></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">변환하기</button><button type="button" class="btn btn-ghost" id="swap">단위 바꾸기</button></div>
+<p class="form-error" id="error" role="alert" hidden></p>
+</form>
+<div class="result-panel" aria-live="polite">
+<div class="result-head"><span>변환 결과</span></div>
+<div class="result-main-grid">
+<div class="result-metric primary"><span class="metric-label">결과</span><strong class="metric-value" id="out-result">-</strong></div>
+<div class="result-metric accent"><span class="metric-label">환산식</span><strong class="metric-value" id="out-formula">-</strong></div>
+</div>
+<dl class="result-breakdown" id="out-all"></dl>
+</div>
+</div>
+<div class="info-grid">
+<div class="info-box"><h3>사용법</h3><ol><li>길이·무게·압력·온도 중 종류를 고릅니다.</li><li>값과 변환 전·후 단위를 선택하면 즉시 변환됩니다.</li><li>아래 목록에서 같은 값을 다른 단위로 한 번에 확인할 수 있습니다.</li></ol></div>
+<div class="info-box"><h3>계산 근거</h3><div class="formula-box"><code>1 inch = 25.4 mm</code><code>1 lb = 0.453592 kg</code><code>1 psi = 6.89476 kPa</code><code>℉ = ℃ × 9/5 + 32</code></div><p>국제 표준 환산 계수를 사용합니다.</p></div>
+</div>
+<div class="caution-box"><h3>주의사항</h3><ul><li>배관 호칭경(예: 15A, 1/2인치)은 실제 외경과 다르므로 규격표를 확인하세요.</li><li>압력 단위는 게이지압과 절대압 구분이 필요한 경우가 있습니다.</li></ul></div>
+<div class="faq-block"><h3>자주 묻는 질문 (FAQ)</h3>
+<details><summary>1인치는 몇 cm인가요?</summary><p>2.54cm입니다. TV·모니터 화면 대각선 길이에 자주 쓰입니다.</p></details>
+<details><summary>타이어 공기압 psi를 kPa로 바꾸면?</summary><p>psi 값에 6.89476을 곱하면 kPa가 됩니다. 예를 들어 35psi는 약 241kPa입니다.</p></details>
+<details><summary>화씨 100도는 섭씨 몇 도인가요?</summary><p>(100 − 32) × 5/9 ≈ 37.8℃입니다.</p></details>
+</div>
+<p><a href="index.html">← 메인 계산기 목록으로 돌아가기</a></p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="container footer-inner"><div><strong>생활수리·시설관리 실무 계산기 모음</strong><p>모든 계산은 브라우저에서 즉시 처리되며 입력값은 서버로 전송되지 않습니다.</p></div><div class="footer-links"><a href="index.html">메인으로</a></div></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const UNITS={
+  length:{base:'m',units:{mm:0.001,cm:0.01,m:1,km:1000,inch:0.0254,ft:0.3048,yd:0.9144,mile:1609.344}},
+  weight:{base:'kg',units:{g:0.001,kg:1,t:1000,lb:0.45359237,oz:0.028349523125}},
+  pressure:{base:'kPa',units:{Pa:0.001,kPa:1,MPa:1000,bar:100,psi:6.894757,'kgf/cm²':98.0665,atm:101.325}}
+};
+const fmt=n=>{
+  if(!isFinite(n))return '-';
+  const a=Math.abs(n);
+  const d=a!==0&&a<0.001?6:a<1?4:a<100?3:2;
+  return n.toLocaleString('ko-KR',{maximumFractionDigits:d});
+};
+function fillUnits(){
+  const cat=$('category').value;
+  const names=cat==='temp'?['℃','℉','K']:Object.keys(UNITS[cat].units);
+  for(const sel of [$('from'),$('to')]){
+    sel.innerHTML=names.map(n=>'<option value="'+n+'">'+n+'</option>').join('');
+  }
+  $('to').selectedIndex=Math.min(1,names.length-1);
+}
+function convert(val,from,to,cat){
+  if(cat==='temp'){
+    let c= from==='℃'?val : from==='℉'?(val-32)*5/9 : val-273.15;
+    return to==='℃'?c : to==='℉'?c*9/5+32 : c+273.15;
+  }
+  const u=UNITS[cat].units;
+  return val*u[from]/u[to];
+}
+function calc(){
+  const cat=$('category').value, val=parseFloat($('value').value),
+        from=$('from').value, to=$('to').value, err=$('error');
+  if(isNaN(val)){err.textContent='숫자를 입력하세요.';err.hidden=false;return;}
+  err.hidden=true;
+  $('from-unit-label').textContent=from;
+  const result=convert(val,from,to,cat);
+  $('out-result').textContent=fmt(result)+' '+to;
+  $('out-formula').textContent=fmt(val)+' '+from+' = '+fmt(result)+' '+to;
+  const names=cat==='temp'?['℃','℉','K']:Object.keys(UNITS[cat].units);
+  $('out-all').innerHTML=names.map(n=>
+    '<div><dt>'+n+'</dt><dd>'+fmt(convert(val,from,n,cat))+' '+n+'</dd></div>').join('');
+}
+$('category').addEventListener('change',()=>{fillUnits();calc();});
+$('form').addEventListener('submit',e=>{e.preventDefault();calc();});
+$('form').addEventListener('input',calc);
+$('swap').addEventListener('click',()=>{
+  const f=$('from').value;$('from').value=$('to').value;$('to').value=f;calc();
+});
+fillUnits();calc();
+</script>
+</body>
+</html>
